@@ -1264,9 +1264,12 @@
 
   // Kihívás kerék be- (keret azonosító) vagy kikapcsolása (0).
   function setRegionWheel(id) {
-    if (champWheel.spinning) return;
+    if (champWheel.spinning || buildWheel.spinning) return;
     regionFrame = canRegionWheel(id) ? id : 0;
     try { localStorage.setItem(REGION_WHEEL_KEY, String(regionFrame)); } catch { /* nem elérhető */ }
+    // Build-sorsolás után is: vissza a champion kerékhez (mint az „Új champion” gombnál),
+    // hogy a kihívás kerék rögtön pörgethető legyen.
+    if (regionFrame && !$('buildStage').hidden) leaveBuildStage();
     applyFilter();
     if (regionFrame) $('regionWheel').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
   }
