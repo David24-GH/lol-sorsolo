@@ -2367,99 +2367,79 @@ html[data-frame="2"] body::before {
     var(--bg);
 }
 
-/* Címtábla: sárgaréz keretes tábla, két oldalán csövekkel. */
-html[data-frame="2"] .site-header h1 {
-  position: relative;
+/* Címtábla: GPT image-dzsel készült sárgaréz tábla csövekkel és szelepekkel
+   (zaun-ui-title.png, 9 szeletes border-image: a sarkok és a szelepek
+   megtartják az arányukat, a köztes részek nyúlnak a szöveghez). */
+html[data-frame="2"] .title-plate {
   width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 6px 30px 8px;
-  border: 2px solid var(--gold-dark);
-  border-radius: 6px;
-  background: linear-gradient(180deg, rgba(var(--bg2-rgb), 0.95), rgba(var(--bg-rgb), 0.95));
-  box-shadow:
-    inset 0 0 0 3px rgba(var(--bg-rgb), 0.9),
-    inset 0 0 0 4px rgba(var(--gold-rgb), 0.5),
-    inset 0 0 22px rgba(var(--blue-rgb), 0.18),
-    0 0 20px rgba(var(--blue-rgb), 0.25);
-  color: var(--gold-light);
-  text-shadow: 0 0 12px rgba(var(--gold-rgb), 0.45);
+  padding: 22px 66px 24px;
+  border-style: solid;
+  border-width: 0;
+  border-image: url("zaun-ui-title.png") 48 114 fill / 24px 57px stretch;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.35)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
-html[data-frame="2"] .site-header h1::before,
-html[data-frame="2"] .site-header h1::after {
+html[data-frame="2"] .site-header h1 {
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(var(--gold-rgb), 0.45), 0 2px 4px #000;
+}
+
+html[data-frame="2"] .subtitle { margin-top: 4px; color: var(--text); }
+
+/* Szakaszcímek: nyílvégű sárgaréz címke (zaun-ui-label.png). */
+html[data-frame="2"] .step-label {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  padding: 5px 34px 6px;
+  border-style: solid;
+  border-width: 0;
+  border-image: url("zaun-ui-label.png") 14 72 fill / 6px 29px stretch;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* Lane gombok: szegecselt sárgaréz csempe (zaun-ui-lane.png);
+   a kiválasztott belül és kívül zölden izzik. */
+html[data-frame="2"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 4px 12px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("zaun-ui-lane.png") 56 fill / 19px round;
+  background: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="2"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.45)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="2"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+
+/* Belső zöld derengés: a képkitöltés fölött, az ikon és a felirat alatt. */
+html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
   content: '';
   position: absolute;
-  top: 50%;
-  width: min(14vw, 150px);
-  height: 10px;
-  transform: translateY(-50%);
-  border-radius: 5px;
-  /* cső: hengeres fény, két illesztőgyűrűvel */
-  background:
-    linear-gradient(90deg, transparent 18%, rgba(0, 0, 0, 0.45) 18% 21%, transparent 21% 79%, rgba(0, 0, 0, 0.45) 79% 82%, transparent 82%),
-    linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 40%, var(--gold-dark) 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  inset: 9px;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 42%, rgba(var(--blue-rgb), 0.5), rgba(var(--blue-rgb), 0.08) 70%);
+  box-shadow: inset 0 0 0 1px rgba(var(--blue-rgb), 0.85), inset 0 0 10px rgba(var(--blue-rgb), 0.6);
   pointer-events: none;
 }
 
-html[data-frame="2"] .site-header h1::before { right: calc(100% + 2px); }
-html[data-frame="2"] .site-header h1::after { left: calc(100% + 2px); }
-
-html[data-frame="2"] .subtitle { margin-top: 10px; color: var(--text); }
-
-/* Szakaszcímek: nyílvégű fém címke. */
-html[data-frame="2"] .step-label {
-  position: relative;
-  isolation: isolate;
-  width: fit-content;
-  margin: 0 auto 10px;
-  padding: 4px 26px;
-  background: linear-gradient(180deg, var(--gold), var(--gold-dark));
-  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
-  font-weight: 700;
-}
-
-html[data-frame="2"] .step-label::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(var(--steel-rgb), 0.95), var(--bg));
-  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0 50%);
-}
-
-/* Lane gombok: vastag sárgaréz keret, sarokszegecsek; a kiválasztott zölden izzik. */
-html[data-frame="2"] .lane-btn {
-  border-color: var(--gold);
-  border-radius: 6px;
-  color: var(--text);
-  background:
-    radial-gradient(circle at 6px 6px, var(--gold) 1.6px, transparent 2.6px),
-    radial-gradient(circle at calc(100% - 6px) 6px, var(--gold) 1.6px, transparent 2.6px),
-    radial-gradient(circle at 6px calc(100% - 6px), var(--gold) 1.6px, transparent 2.6px),
-    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), var(--gold) 1.6px, transparent 2.6px),
-    linear-gradient(180deg, rgba(var(--steel-rgb), 0.4), rgba(var(--bg-rgb), 0.92));
-  box-shadow:
-    inset 0 0 0 2px rgba(var(--bg-rgb), 0.85),
-    inset 0 0 0 3px rgba(var(--gold-rgb), 0.45),
-    inset 0 0 12px rgba(0, 0, 0, 0.7),
-    0 3px 8px rgba(0, 0, 0, 0.55);
-}
-
 html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"] {
-  border-color: var(--blue);
   color: #fff;
-  background:
-    radial-gradient(circle at 6px 6px, var(--blue) 1.6px, transparent 2.6px),
-    radial-gradient(circle at calc(100% - 6px) 6px, var(--blue) 1.6px, transparent 2.6px),
-    radial-gradient(circle at 6px calc(100% - 6px), var(--blue) 1.6px, transparent 2.6px),
-    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), var(--blue) 1.6px, transparent 2.6px),
-    radial-gradient(circle at 50% 40%, rgba(var(--blue-rgb), 0.35), rgba(var(--bg-rgb), 0.92) 75%);
-  box-shadow:
-    inset 0 0 0 2px rgba(var(--bg-rgb), 0.85),
-    inset 0 0 0 3px rgba(var(--blue-rgb), 0.6),
-    inset 0 0 16px rgba(var(--blue-rgb), 0.4),
-    0 0 18px rgba(var(--blue-rgb), 0.75);
+  box-shadow: none;
+  background: none;
+  filter: drop-shadow(0 0 5px rgba(var(--blue-rgb), 0.95)) drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.6)) brightness(1.08);
 }
 
 html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"] img {
@@ -2527,9 +2507,25 @@ html[data-frame="2"] .frame-btn::before {
   filter: drop-shadow(0 0 4px rgba(var(--gold-rgb), 0.4));
 }
 
-/* Panelek: kettős sárgaréz keret, sarokvasak, belül zöld derengés, fent-lent díszkő. */
+/* Panelek (build kártya, előzmények): csövekből hajlított sárgaréz keret,
+   zölden izzó sarokszerelvényekkel (zaun-ui-panel.png). A „round” ismétlés
+   hosszú panelnél is csődarabokat illeszt egymás után, nem nyújtja a szegecseket. */
 html[data-frame="2"] .result,
-html[data-frame="2"] .history,
+html[data-frame="2"] .history {
+  overflow: visible;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("zaun-ui-panel.png") 92 110 fill / 41px 50px round;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 18px rgba(var(--blue-rgb), 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="2"] .history { padding: 32px 32px 30px; }
+html[data-frame="2"] .result { padding: 18px 16px 14px; }
+html[data-frame="2"] .result-placeholder { padding: 34px 20px; }
+
+/* A champion banner marad a korábbi, CSS-sel rajzolt kettős keretnél. */
 html[data-frame="2"] .banner-content {
   border: 2px solid var(--gold-dark);
   border-radius: 10px;
@@ -2540,43 +2536,6 @@ html[data-frame="2"] .banner-content {
     0 0 24px rgba(var(--blue-rgb), 0.18),
     0 8px 24px rgba(0, 0, 0, 0.55);
 }
-
-html[data-frame="2"] .result,
-html[data-frame="2"] .history {
-  position: relative;
-  overflow: visible;
-  background:
-    linear-gradient(var(--gold), var(--gold)) top 7px left 7px / 22px 3px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) top 7px left 7px / 3px 22px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) top 7px right 7px / 22px 3px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) top 7px right 7px / 3px 22px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) bottom 7px left 7px / 22px 3px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) bottom 7px left 7px / 3px 22px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) bottom 7px right 7px / 22px 3px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) bottom 7px right 7px / 3px 22px no-repeat,
-    linear-gradient(180deg, rgba(var(--bg2-rgb), 0.93), rgba(var(--bg-rgb), 0.95));
-}
-
-html[data-frame="2"] .result::before,
-html[data-frame="2"] .history::before,
-html[data-frame="2"] .result::after,
-html[data-frame="2"] .history::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  transform: translateX(-50%) rotate(45deg);
-  border: 2px solid var(--gold);
-  background: radial-gradient(circle, var(--blue) 0 30%, var(--bg-2) 70%);
-  box-shadow: 0 0 10px rgba(var(--blue-rgb), 0.7);
-  pointer-events: none;
-}
-
-html[data-frame="2"] .result::before,
-html[data-frame="2"] .history::before { top: -7px; }
-html[data-frame="2"] .result::after,
-html[data-frame="2"] .history::after { bottom: -7px; }
 
 /* A „kizárva” felirat zölden kiemelve; a háttér előtti szövegek sötét árnyékot kapnak. */
 html[data-frame="2"] .ban-note { color: var(--blue); font-weight: 700; }
@@ -2614,12 +2573,14 @@ html[data-frame="2"] .wheel-wrap canvas {
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 90px 30px rgba(var(--blue-rgb), 0.25);
 }
 
-/* Keskeny képernyőn a címtábla csövei nem férnek el. */
+/* Keskeny képernyőn kisebb képkeretek, hogy több hely jusson a szövegnek. */
 @media (max-width: 700px) {
-  html[data-frame="2"] .site-header h1::before,
-  html[data-frame="2"] .site-header h1::after { display: none; }
-  html[data-frame="2"] .site-header h1 { padding: 6px 16px 8px; }
-  html[data-frame="2"] .step-label { padding: 4px 18px; font-size: 0.72rem; letter-spacing: 0.04em; }
+  html[data-frame="2"] .title-plate { padding: 16px 44px 18px; border-image-width: 17px 40px; }
+  html[data-frame="2"] .step-label { padding: 4px 26px 5px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 5px 22px; }
+  html[data-frame="2"] .lane-btn { border-image-width: 15px; padding: 10px 2px 10px; }
+  html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before { inset: 7px; }
+  html[data-frame="2"] .history { padding: 24px 22px 22px; border-image-width: 33px 40px; }
+  html[data-frame="2"] .result { border-image-width: 33px 40px; }
 }
 
 /* ==========================================================================
