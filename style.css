@@ -3313,6 +3313,19 @@ html[data-frame="3"] .banner-content::before {
 }
 
 
+/* Kerékmutató: karcsú arany penge kék rúnagyűrűvel és végigfutó kék kristálybetéttel
+   (hextech-ui-pointer.png) a háromszög helyett. */
+html[data-frame="3"] .wheel-wrap .pointer {
+  --pw: clamp(20px, 8cqw, 36px);
+  top: calc(var(--pw) * -1.56);             /* a hegy kb. egy nyílszélességnyire ér a kerékbe */
+  width: var(--pw);
+  height: calc(var(--pw) * 2.759);          /* a kép aránya: 87 × 240 */
+  border: 0;
+  background: url("hextech-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.7))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 /* ---------- Tűz téma (4): kovácsolt vas, izzó parázs, lángnyelvek ---------- */
 /* A képkeretek (tuz-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt képek,
    9 szeletes border-image-ként. A középső szakaszok egyenletes, sima csíkok, a középső
@@ -3507,6 +3520,19 @@ html[data-frame="4"] .banner-content::before {
     url("tuz-ui-banner-top.png") center top / 213.6px auto no-repeat,
     url("tuz-ui-banner-bot.png") center bottom / 60px auto no-repeat;
   filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.45));
+}
+
+/* Kerékmutató: kitárt szárnyú lángoló főnix, a farktolla a hegy (tuz-ui-pointer.png) a
+   háromszög helyett; a széles szárnyak miatt nagyobb, hogy a farok elég hosszú legyen. */
+html[data-frame="4"] .wheel-wrap .pointer {
+  --pw: clamp(40px, 17cqw, 72px);
+  top: calc(var(--pw) * -1.14);
+  width: var(--pw);
+  height: calc(var(--pw) * 1.69);           /* a kép aránya: 142 × 240 */
+  border: 0;
+  background: url("tuz-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
 /* ---------- Fényív téma (5): sugárzó fehér arany, angyalszárnyak, fénygyűrűk ---------- */
