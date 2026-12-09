@@ -2544,16 +2544,36 @@ html[data-frame="2"] .result-placeholder { padding: 34px 20px; }
 /* A build típusának színes felső csíkja a Zaun keretben a felső csőbe lógna: itt nincs. */
 html[data-frame="2"] .build-card { border-top: 0; }
 
-/* A champion banner marad a korábbi, CSS-sel rajzolt kettős keretnél. */
+/* Champion banner: hajlított sárgaréz csőkeret szelepekkel, a felső és alsó cső
+   közepén izzó zöld kémcsővel (zaun-ui-banner.png, GPT image). A keret belseje
+   átlátszó, így a splash kép látszik; a keret egy ::after rétegként a banner köré
+   lóg. A szeletelés úgy van megválasztva, hogy függőlegesen csak a szelep alatti
+   sima csődarab nyúljon, a szelep ne torzuljon. */
+html[data-frame="2"] .champ-banner { margin: 26px auto 22px; padding: 0 34px; }
+
 html[data-frame="2"] .banner-content {
-  border: 2px solid var(--gold-dark);
-  border-radius: 10px;
-  box-shadow:
-    inset 0 0 0 3px rgba(var(--bg-rgb), 0.9),
-    inset 0 0 0 4px rgba(var(--gold-rgb), 0.45),
-    inset 0 0 30px rgba(var(--blue-rgb), 0.12),
-    0 0 24px rgba(var(--blue-rgb), 0.18),
-    0 8px 24px rgba(0, 0, 0, 0.55);
+  overflow: visible;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="2"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -17px -29px -19px;
+  border: 0 solid transparent;
+  border-image: url("zaun-ui-banner.png") 203 130 112 / 122px 78px 67px stretch;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  html[data-frame="2"] .champ-banner { margin: 18px auto 16px; padding: 0 24px; }
+  html[data-frame="2"] .banner-content::after {
+    inset: -12px -20px -14px;
+    border-image-width: 85px 55px 47px;
+  }
 }
 
 /* A „kizárva” felirat zölden kiemelve; a háttér előtti szövegek sötét árnyékot kapnak. */

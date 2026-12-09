@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Local server: `powershell -ExecutionPolicy Bypass -File serve.ps1` serves http://localhost:8792. The workspace launch config `..\.claude\launch.json` defines it as the preview named `lol-sorsolo`. Any static server works.
 - The page fetches all game data at runtime, so it needs internet access.
 - Deploy: every push to `main` deploys automatically to Vercel at https://lol-sorsolo.vercel.app/, so **a push goes live**. Commit locally and push only when the user asks. To check a deploy, read the commit status with `gh api repos/David24-GH/lol-sorsolo/commits/<sha>/status` (context "Vercel"). Then fetch the live `script.js` and confirm it contains the new code.
-- The deployable files are `index.html`, `style.css`, `themes.js`, `i18n.js`, `script.js`, the background images (`*-bg.jpg`, `bg-<n>.jpg`) and the Zaun UI frame images (`zaun-ui-*.png`, transparent PNGs used as 9-slice `border-image`s on `.title-plate`, `.step-label`, `.lane-btn`, `.result` and `.history`). `serve.ps1` is for local use only.
+- The deployable files are `index.html`, `style.css`, `themes.js`, `i18n.js`, `script.js`, the background images (`*-bg.jpg`, `bg-<n>.jpg`) and the Zaun UI frame images (`zaun-ui-*.png`, transparent PNGs used as 9-slice `border-image`s on `.title-plate`, `.step-label`, `.lane-btn`, `.result` and `.history`; `zaun-ui-banner.png` has a transparent inside and is drawn by `.banner-content::after` around the splash). `serve.ps1` is for local use only.
 
 ## Load order and file roles
 
