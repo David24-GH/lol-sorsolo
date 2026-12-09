@@ -2438,19 +2438,17 @@ html[data-frame="2"] .lane-btn:hover:not(:disabled) {
 
 html[data-frame="2"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
 
-/* Kiválasztott lane: csak a keret belseje izzik zölden (nincs külön négyzet
-   vagy külső fény). A derengés a keretkép nyolcszögű belsejére van vágva,
-   a képkitöltés fölött, az ikon és a felirat alatt. */
+/* Kiválasztott lane: csak a keret belseje izzik zölden. A fény egy, a keretképből
+   kiszámolt maszk (zaun-ui-lane-glow.png): pontosan a belső peremig ér, és a
+   kerettel azonos szeleteléssel nyúlik, így minden gombméretnél együtt mozog vele.
+   A képkitöltés fölött, az ikon és a felirat alatt van. */
 html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
   content: '';
   position: absolute;
-  inset: 10px 7px;
+  inset: 0;
   z-index: -1;
-  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
-  background:
-    radial-gradient(ellipse 60% 55% at 50% 42%, rgba(var(--blue-rgb), 0.55), transparent 100%),
-    radial-gradient(ellipse 75% 75% at 50% 50%, transparent 55%, rgba(var(--blue-rgb), 0.35) 100%),
-    rgba(var(--blue-rgb), 0.1);
+  border: 0 solid transparent;
+  border-image: url("zaun-ui-lane-glow.png") 58 fill / 20px stretch;
   pointer-events: none;
 }
 
@@ -2603,7 +2601,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="2"] .title-plate { padding: 16px 44px 18px; border-image-width: 17px 40px; }
   html[data-frame="2"] .step-label { padding: 4px 26px 5px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 5px 22px; }
   html[data-frame="2"] .lane-btn { border-image-width: 16px; padding: 10px 2px 10px; }
-  html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before { inset: 8px 6px; }
+  html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before { border-image-width: 16px; }
   html[data-frame="2"] .history { padding: 24px 22px 22px; border-image-width: 33px 40px; }
   html[data-frame="2"] .result { border-image-width: 33px 40px; }
 }
