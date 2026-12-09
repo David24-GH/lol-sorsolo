@@ -2607,6 +2607,19 @@ html[data-frame="2"] .history-entry[aria-current="true"] {
   box-shadow: 0 0 12px rgba(var(--blue-rgb), 0.3);
 }
 
+/* Kerékmutató: fecskendőszerű kemtech injektor izzó zöld folyadékkal, hosszú acél tűvel
+   (zaun-ui-pointer.png) a háromszög helyett; a vékony tű mélyebben ér a kerékbe. */
+html[data-frame="2"] .wheel-wrap .pointer {
+  --pw: clamp(18px, 7cqw, 32px);
+  top: calc(var(--pw) * -1.9);
+  width: var(--pw);
+  height: calc(var(--pw) * 3.81);           /* a kép aránya: 63 × 240 */
+  border: 0;
+  background: url("zaun-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.7))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 /* A kerék mögött zöld ragyogás (árnyékként, hogy keskeny képernyőn se okozzon görgetést). */
 html[data-frame="2"] .wheel-wrap canvas {
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 90px 30px rgba(var(--blue-rgb), 0.25);
@@ -2935,6 +2948,19 @@ html[data-frame="1"] .history-entry:hover,
 html[data-frame="1"] .history-entry[aria-current="true"] {
   border-color: var(--gold);
   box-shadow: 0 0 12px rgba(var(--blue-rgb), 0.35);
+}
+
+/* Kerékmutató: óramutató-szerű arany mutató kerek kék hextech kristállyal és cirádákkal
+   (piltover-ui-pointer.png) a háromszög helyett. */
+html[data-frame="1"] .wheel-wrap .pointer {
+  --pw: clamp(24px, 10cqw, 44px);
+  top: calc(var(--pw) * -1.3);
+  width: var(--pw);
+  height: calc(var(--pw) * 2.286);          /* a kép aránya: 105 × 240 */
+  border: 0;
+  background: url("piltover-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.7))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
 /* A kerék mögött kék hextech ragyogás (árnyékként, hogy keskeny képernyőn se okozzon görgetést). */
