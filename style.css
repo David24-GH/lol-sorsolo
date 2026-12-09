@@ -2619,11 +2619,13 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="3"] .site-header,
   html[data-frame="4"] .site-header,
   html[data-frame="5"] .site-header,
+  html[data-frame="6"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
   html[data-frame="4"] .frame-picker,
   html[data-frame="5"] .frame-picker,
+  html[data-frame="6"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -4014,6 +4016,204 @@ html[data-decor] .wheel-wrap canvas {
 }
 
 
+/* ---------- Átitatott téma (6): vörösréz és bronz, izzó bíbor fiolák, homokórák ---------- */
+/* A képkeretek (atitatott-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön
+   rajzolt képek, 9 szeletes border-image-ként; a középső díszeket (gömblombik, kristályok,
+   szárnyas homokóra, fiolák) külön réteg teszi rá, a két végük a sima csíkba úsztatva.
+   A téma a közös 6–21-es (html[data-decor]) szabályok után áll, és felülírja azokat,
+   amelyek a képkeretekkel ütköznének (keret, háttér, árnyék, sarokdíszek). */
+
+/* Címtábla: két oldalt álló bíbor homokóra, fent ívelt üvegcsövekkel bekötött gömblombik,
+   lent kristály. Függőlegesen nem nyúlik (a homokórák a teljes magasságot kitöltik); a cső a
+   homokórák mellett már vízszintes, így vízszintesen a csővel együtt nyújtható. */
+html[data-frame="6"] .title-plate {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 268px;
+  margin: 0 auto;
+  padding: 102px 124px 78px;
+  border-style: solid;
+  border-width: 0;
+  border-image: url("atitatott-ui-title.png") 170 185 165 fill / 136px 148px 132px 148px stretch;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="6"] .title-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    url("atitatott-ui-title-top.png") center top / 344px auto no-repeat,
+    url("atitatott-ui-title-bot.png") center bottom / 104px auto no-repeat;
+  pointer-events: none;
+}
+
+html[data-frame="6"] .site-header h1 {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.6), 0 2px 4px #000;
+}
+
+html[data-frame="6"] .site-header h1::before,
+html[data-frame="6"] .site-header h1::after { content: none; }
+
+html[data-frame="6"] .subtitle { margin-top: 2px; }
+
+/* Címkék: bronz tábla, fent és lent végigfutó izzó bíbor üvegcső, a két végén rézfoglalat. */
+html[data-frame="6"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 11px 36px;
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("atitatott-ui-label.png") 45 60 45 fill / 19.8px 26.4px 19.8px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 18px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.3)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="6"] .step-label::before { content: none; }
+
+/* Lane gombok: rézkeret, a sarkokban bíbor fiolák (egyben méretezve); a kiválasztottnak
+   csak a belseje izzik bíborban, a belső peremet követve. */
+html[data-frame="6"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 16px 12px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("atitatott-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="6"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.55)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="6"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="6"] .lane-btn img { width: 50%; }
+
+html[data-frame="6"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("atitatott-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="6"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): íves bronzkeret bíbor üvegbetétes sarkokkal, belül
+   vékony bíbor fénycsík, fent-lent középen kristály (atitatott-ui-panel.png + -top/-bot). */
+html[data-frame="6"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 158px; /* legalább a keret felső + alsó szelete, különben összenyomódna */
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("atitatott-ui-panel.png") 180 140 169 fill / 81px 63px 76.05px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="6"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("atitatott-ui-panel-top.png") center top / 67.5px auto no-repeat,
+    url("atitatott-ui-panel-bot.png") center bottom / 67.5px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="6"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="6"] .history { padding: 42px 32px 40px; }
+html[data-frame="6"] .result { padding: 40px 30px 38px; }
+html[data-frame="6"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="6"] .build-card { border-top: 0; }
+html[data-frame="6"] .history-entry { border-radius: 8px; }
+
+/* Champion banner: vékony rézcsőkeret csőkönyökös sarkokkal, fent középen homokóra bíbor
+   szárnyakkal, a két oldal közepén álló fiola; belül átlátszó, így a splash kép látszik
+   (atitatott-ui-banner.png). A díszek egy ::before rétegen ülnek a keret (::after) fölött. */
+html[data-frame="6"] .champ-banner { margin: 58px auto 22px; padding: 0 30px; }
+
+html[data-frame="6"] .banner-content {
+  overflow: visible;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.1), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="6"] .banner-content::before,
+html[data-frame="6"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -48.6px -23.4px -17.4px;
+  pointer-events: none;
+}
+
+html[data-frame="6"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("atitatott-ui-banner.png") 130 110 60 / 78px 66px 36px stretch;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="6"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("atitatott-ui-banner-top.png") center top / 225.6px auto no-repeat,
+    url("atitatott-ui-banner-left.png") left 0 top calc(50% + 21px) / 31.2px auto no-repeat,
+    url("atitatott-ui-banner-right.png") right 0 top calc(50% + 21px) / 31.2px auto no-repeat;
+  filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.4));
+}
+
+/* Kerékmutató: nyílhegy alakú, dugós bíbor fiola rézgallérral, hosszú réz heggyel
+   (atitatott-ui-pointer.png) a háromszög helyett. */
+html[data-frame="6"] .wheel-wrap .pointer {
+  --pw: clamp(20px, 8cqw, 36px);
+  top: calc(var(--pw) * -1.55);             /* a hegy kb. másfél nyílszélességnyire ér a kerékbe */
+  width: var(--pw);
+  height: calc(var(--pw) * 3.038);          /* a kép aránya: 79 × 240 */
+  border: 0;
+  background: url("atitatott-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.7))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
+
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
 @media (max-width: 860px) {
@@ -4095,4 +4295,29 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="5"] .banner-content::after { inset: -34.4px -18.5px -20.6px; }
   html[data-frame="5"] .banner-content::after { border-image-width: 54.6px 46.2px 38.6px; }
   html[data-frame="5"] .banner-content::before { background-size: 243.6px auto, 58.8px auto, 29.4px auto, 29.4px auto; background-position: center top, center bottom, left 0 top calc(50% + 6.9px), right 0 top calc(50% + 6.9px); }
+}
+
+/* Átitatott (6) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek. */
+@media (max-width: 700px) {
+  html[data-frame="6"] .title-plate { min-height: 168px; padding: 62px 78px 46px; border-image-width: 85px 92.5px 82.5px 92.5px; }
+  html[data-frame="6"] .title-plate::before { background-size: 215px auto, 65px auto; }
+  html[data-frame="6"] .step-label { min-height: 34px; padding: 8px 30px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 16.2px 21.6px 16.2px; }
+  html[data-frame="6"] :is(.result, .history) { min-height: 133px; border-image-width: 68.4px 53.2px 64.2px; }
+  html[data-frame="6"] .history { padding: 36px 24px 34px; }
+  html[data-frame="6"] .result { padding: 34px 22px 32px; }
+  html[data-frame="6"] :is(.result, .history)::before { background-size: 57px auto, 57px auto; }
+}
+
+@media (max-width: 600px) {
+  /* Mobilon a tábla nem nyúlik meg (a homokórák torzulnának): pontosan a kép arányában
+     marad, a cím két sorba kerül, az alcím pedig a tábla alá. */
+  html[data-frame="6"] .title-plate { display: flex; flex-direction: column; justify-content: center; height: 141px; min-height: 0; margin-bottom: 46px; padding: 50px 62px 36px; border-image-width: 71.4px 77.7px 69.3px 77.7px; }
+  html[data-frame="6"] .title-plate::before { background-size: 180.6px auto, 54.6px auto; }
+  html[data-frame="6"] .site-header h1 { font-size: 1.12rem; line-height: 1.2; }
+  html[data-frame="6"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px; font-size: 0.88rem; }
+  html[data-frame="6"] .champ-banner { margin: 44px auto 16px; padding: 0 20px; }
+  html[data-frame="6"] .banner-content::before,
+  html[data-frame="6"] .banner-content::after { inset: -34px -16.4px -12.2px; }
+  html[data-frame="6"] .banner-content::after { border-image-width: 54.6px 46.2px 25.2px; }
+  html[data-frame="6"] .banner-content::before { background-size: 158px auto, 21.8px auto, 21.8px auto; background-position: center top, left 0 top calc(50% + 14.7px), right 0 top calc(50% + 14.7px); }
 }
