@@ -2381,17 +2381,17 @@ html[data-frame="2"] body::before {
     var(--bg);
 }
 
-/* Címtábla: GPT image-dzsel készült sárgaréz tábla csövekkel és szelepekkel
-   (zaun-ui-title.png, 9 szeletes border-image: a sarkok és a szelepek
-   megtartják az arányukat, a köztes részek nyúlnak a szöveghez). */
+/* Címtábla: GPT image-dzsel készült réz-vas tábla, fent-lent és oldalt izzó zöld üvegcsövekkel
+   (zaun-ui-title.png, 9 szeletes border-image: a sarokvasak megtartják az arányukat,
+   a csövek nyúlnak a szöveghez). */
 html[data-frame="2"] .title-plate {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  padding: 22px 66px 24px;
+  padding: 34px 40px 36px;
   border-style: solid;
   border-width: 0;
-  border-image: url("zaun-ui-title.png") 48 114 fill / 24px 57px stretch;
+  border-image: url("zaun-ui-title.png") 90 122 fill / 45px 61px stretch;
   filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.35)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
@@ -2402,15 +2402,15 @@ html[data-frame="2"] .site-header h1 {
 
 html[data-frame="2"] .subtitle { margin-top: 4px; color: var(--text); }
 
-/* Szakaszcímek: nyílvégű sárgaréz címke (zaun-ui-label.png). */
+/* Szakaszcímek: réz címke, két végén izzó zöld üvegcsővel (zaun-ui-label.png). */
 html[data-frame="2"] .step-label {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto 10px;
-  padding: 5px 34px 6px;
+  padding: 4px 64px 5px;
   border-style: solid;
   border-width: 0;
-  border-image: url("zaun-ui-label.png") 14 72 fill / 6px 29px stretch;
+  border-image: url("zaun-ui-label.png") 14 133 15 fill / 6px 53px stretch;
   font-weight: 700;
   text-shadow: 0 1px 2px #000;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
@@ -2523,22 +2523,22 @@ html[data-frame="2"] .frame-btn::before {
   filter: drop-shadow(0 0 4px rgba(var(--gold-rgb), 0.4));
 }
 
-/* Panelek (build kártya, előzmények): csövekből hajlított sárgaréz keret,
-   zölden izzó sarokszerelvényekkel (zaun-ui-panel.png). A „round” ismétlés
-   hosszú panelnél is csődarabokat illeszt egymás után, nem nyújtja a szegecseket. */
+/* Panelek (build kártya, előzmények): réz-vas keret, oldalt izzó zöld üvegcsövekkel
+   és sarokvasakkal (zaun-ui-panel.png). A „round” ismétlés hosszú panelnél újabb
+   csőszakaszokat (bilincsekkel) illeszt egymás után, nem nyújtja őket. */
 html[data-frame="2"] .result,
 html[data-frame="2"] .history {
   overflow: visible;
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("zaun-ui-panel.png") 92 110 fill / 41px 50px round;
+  border-image: url("zaun-ui-panel.png") 100 118 fill / 45px 53px round;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 18px rgba(var(--blue-rgb), 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
 }
 
-html[data-frame="2"] .history { padding: 32px 32px 30px; }
-html[data-frame="2"] .result { padding: 18px 16px 14px; }
+html[data-frame="2"] .history { padding: 30px 32px 34px; }
+html[data-frame="2"] .result { padding: 16px 16px 18px; }
 html[data-frame="2"] .result-placeholder { padding: 34px 20px; }
 
 /* A champion banner marad a korábbi, CSS-sel rajzolt kettős keretnél. */
@@ -2598,12 +2598,12 @@ html[data-frame="2"] .wheel-wrap canvas {
 
 /* Keskeny képernyőn kisebb képkeretek, hogy több hely jusson a szövegnek. */
 @media (max-width: 700px) {
-  html[data-frame="2"] .title-plate { padding: 16px 44px 18px; border-image-width: 17px 40px; }
-  html[data-frame="2"] .step-label { padding: 4px 26px 5px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 5px 22px; }
+  html[data-frame="2"] .title-plate { padding: 25px 34px 27px; border-image-width: 32px 44px; }
+  html[data-frame="2"] .step-label { padding: 3px 48px 4px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 4px 40px; }
   html[data-frame="2"] .lane-btn { border-image-width: 16px; padding: 10px 2px 10px; }
   html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before { border-image-width: 16px; }
-  html[data-frame="2"] .history { padding: 24px 22px 22px; border-image-width: 33px 40px; }
-  html[data-frame="2"] .result { border-image-width: 33px 40px; }
+  html[data-frame="2"] .history { padding: 24px 24px 26px; border-image-width: 36px 42px; }
+  html[data-frame="2"] .result { border-image-width: 36px 42px; }
 }
 
 /* ==========================================================================
