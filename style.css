@@ -2856,6 +2856,9 @@ html[data-frame="1"] .history::before {
   pointer-events: none;
 }
 
+/* A keret felső + alsó szelete együtt ~170 px: ennél alacsonyabb panelnél a böngésző az egész keretet
+   összenyomná, a középső díszek pedig elcsúsznának (pl. üres előzményeknél). */
+html[data-frame="1"] :is(.result, .history) { min-height: 170px; }
 html[data-frame="1"] .history { padding: 36px 30px 40px; }
 html[data-frame="1"] .result { padding: 34px 26px 38px; }
 html[data-frame="1"] .result-placeholder { padding: 34px 20px; }
@@ -2942,6 +2945,7 @@ html[data-frame="1"] .wheel-wrap canvas {
   html[data-frame="1"] .title-plate::before { background-size: 54px auto, 83px auto; }
   html[data-frame="1"] .step-label { padding: 7px 38px 8px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 15px 34px; }
   html[data-frame="1"] .step-label::before { background-size: 20px auto, 20px auto; }
+  html[data-frame="1"] :is(.result, .history) { min-height: 136px; }
   html[data-frame="1"] .history { padding: 30px 24px 32px; border-image-width: 68px 68px 67.6px; }
   html[data-frame="1"] .result { padding: 28px 20px 30px; border-image-width: 68px 68px 67.6px; }
   html[data-frame="1"] .result::before,
@@ -3234,6 +3238,8 @@ html[data-frame="3"] :is(.result, .history)::before {
 
 html[data-frame="3"] :is(.result, .history)::after { content: none; }
 
+/* Legalább a keret felső + alsó szelete (különben üres előzményeknél összenyomódna). */
+html[data-frame="3"] :is(.result, .history) { min-height: 178px; }
 html[data-frame="3"] .history { padding: 36px 26px 36px; }
 html[data-frame="3"] .result { padding: 34px 22px 34px; }
 html[data-frame="3"] .result-placeholder { padding: 34px 20px; }
@@ -3431,6 +3437,8 @@ html[data-frame="4"] :is(.result, .history)::before {
 
 html[data-frame="4"] :is(.result, .history)::after { content: none; }
 
+/* Legalább a keret felső + alsó szelete (különben üres előzményeknél összenyomódna). */
+html[data-frame="4"] :is(.result, .history) { min-height: 159px; }
 html[data-frame="4"] .history { padding: 40px 42px 42px; }
 html[data-frame="4"] .result { padding: 38px 34px 40px; }
 html[data-frame="4"] .result-placeholder { padding: 34px 20px; }
@@ -3914,6 +3922,7 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="3"] .title-plate::before { background-size: 109.2px auto, 86.4px auto; }
   html[data-frame="3"] .step-label { padding: 7px 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 14.4px 41.4px; }
   html[data-frame="3"] .step-label::before { background-size: 20px auto, 20px auto; }
+  html[data-frame="3"] :is(.result, .history) { min-height: 150px; }
   html[data-frame="3"] .history { padding: 30px 22px; border-image-width: 75.6px 73.5px 73.5px; }
   html[data-frame="3"] .result { padding: 28px 18px; border-image-width: 75.6px 73.5px 73.5px; }
   html[data-frame="3"] :is(.result, .history)::before { background-size: 93.2px auto, 93.2px auto; }
@@ -3938,6 +3947,7 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="4"] .title-plate { min-height: 167px; padding: 58px 62px 42px; border-image-width: 85px 107.5px 80px 107.5px; }
   html[data-frame="4"] .title-plate::before { background-size: 185px auto, 138px auto; }
   html[data-frame="4"] .step-label { padding: 7px 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 14.4px 41.4px 14.8px; }
+  html[data-frame="4"] :is(.result, .history) { min-height: 134px; }
   html[data-frame="4"] .history { padding: 34px 32px 36px; border-image-width: 69.3px 63.8px 63.8px 65.1px; }
   html[data-frame="4"] .result { padding: 32px 26px 34px; border-image-width: 69.3px 63.8px 63.8px 65.1px; }
   html[data-frame="4"] :is(.result, .history)::before { background-size: 34.4px auto, 34.4px auto; }
