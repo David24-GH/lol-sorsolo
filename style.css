@@ -2617,9 +2617,11 @@ html[data-frame="2"] .wheel-wrap canvas {
 @media (max-width: 1180px) and (min-width: 601px) {
   html[data-frame="1"] .site-header,
   html[data-frame="3"] .site-header,
+  html[data-frame="4"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
+  html[data-frame="4"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -2834,7 +2836,9 @@ html[data-frame="1"] .history {
   overflow: visible;
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("piltover-ui-panel.png") 270 170 169 fill / 135px 85px 84.5px stretch;
+  /* A felső szelet csak a sarokdíszig tart (170): ha nagyobb, alacsony panelen (pl. üres build
+     kártya) a böngésző az egész keretet kicsinyíti, és a középső díszek elcsúsznak a vonalról. */
+  border-image: url("piltover-ui-panel.png") 170 170 169 fill / 85px 85px 84.5px stretch;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 18px rgba(var(--blue-rgb), 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -2938,8 +2942,8 @@ html[data-frame="1"] .wheel-wrap canvas {
   html[data-frame="1"] .title-plate::before { background-size: 54px auto, 83px auto; }
   html[data-frame="1"] .step-label { padding: 7px 38px 8px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 15px 34px; }
   html[data-frame="1"] .step-label::before { background-size: 20px auto, 20px auto; }
-  html[data-frame="1"] .history { padding: 30px 24px 32px; border-image-width: 108px 68px 67.6px; }
-  html[data-frame="1"] .result { padding: 28px 20px 30px; border-image-width: 108px 68px 67.6px; }
+  html[data-frame="1"] .history { padding: 30px 24px 32px; border-image-width: 68px 68px 67.6px; }
+  html[data-frame="1"] .result { padding: 28px 20px 30px; border-image-width: 68px 68px 67.6px; }
   html[data-frame="1"] .result::before,
   html[data-frame="1"] .history::before { background-size: 76px auto, 76px auto; }
 }
@@ -3202,7 +3206,9 @@ html[data-frame="3"] .search-box input:focus {
 }
 
 /* Panelek (build kártya, előzmények): levágott sarkú bronz keret körbefutó kék áramköri
-   vonalakkal, fent-lent középen kristállyal (hextech-ui-panel.png). */
+   vonalakkal (hextech-ui-panel.png). A fenti-lenti középrész (kristály szárnyakkal és a
+   ferdén végződő lemezekkel) az eredeti rajzból kivágott külön kép, a két vége a sima
+   lemezbe úsztatva, így a keret középső csíkja nyúlhat alatta. */
 html[data-frame="3"] :is(.result, .history) {
   isolation: isolate;
   border: 0 solid transparent;
@@ -3221,9 +3227,9 @@ html[data-frame="3"] :is(.result, .history)::before {
   z-index: -1;
   transform: none;
   background:
-    url("hextech-ui-panel-top.png") center top / 50px auto no-repeat,
-    url("hextech-ui-panel-bot.png") center bottom / 50px auto no-repeat;
-  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.6));
+    url("hextech-ui-panel-top.png") center top / 111px auto no-repeat,
+    url("hextech-ui-panel-bot.png") center bottom / 111px auto no-repeat;
+  filter: none;
 }
 
 html[data-frame="3"] :is(.result, .history)::after { content: none; }
@@ -3265,85 +3271,109 @@ html[data-frame="3"] .banner-content::before {
   background:
     url("hextech-ui-banner-top.png") center top / 216px auto no-repeat,
     url("hextech-ui-banner-bot.png") center bottom / 138px auto no-repeat,
-    url("hextech-ui-banner-left.png") left 0 top calc(50% + 13.5px) / 32.4px auto no-repeat,
-    url("hextech-ui-banner-right.png") right 0 top calc(50% + 13.5px) / 32.4px auto no-repeat;
+    url("hextech-ui-banner-left.png") left 0 top calc(50% + 11.7px) / 32.4px auto no-repeat,
+    url("hextech-ui-banner-right.png") right 0 top calc(50% + 11.7px) / 32.4px auto no-repeat;
   filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.55));
 }
 
 
 /* ---------- Tűz téma (4): kovácsolt vas, izzó parázs, lángnyelvek ---------- */
-html[data-frame="4"] .site-header h1 {
+/* A képkeretek (tuz-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt képek,
+   9 szeletes border-image-ként. A középső szakaszok egyenletes, sima csíkok, a középső
+   díszeket (tűzrúnás medalion, parázskövek, főnix) külön réteg teszi rá, a két végük a sima
+   csíkba úsztatva, így nyújtáskor semmi nem torzul. A parázsló fényudvart drop-shadow adja. */
+
+/* Címtábla: bronz-arany indás tábla, a két végén nagy lángnyelvekkel, fent tűzrúnás medalion,
+   lent parázskő. Függőlegesen nem nyúlik (a lángok a teljes magasságot kitöltik). */
+html[data-frame="4"] .title-plate {
   position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
   width: fit-content;
+  max-width: 100%;
+  min-height: 217px;
   margin: 0 auto;
-  padding: 6px 30px 8px;
-  border: 2px solid var(--gold-dark);
-  border-radius: 4px;
-  background: linear-gradient(180deg, rgba(var(--bg2-rgb), 0.95), rgba(var(--bg-rgb), 0.95));
-  box-shadow:
-    inset 0 0 0 3px rgba(var(--bg-rgb), 0.9),
-    inset 0 0 0 4px rgba(var(--blue-rgb), 0.55),
-    inset 0 -10px 22px rgba(var(--blue-rgb), 0.25),
-    0 0 24px rgba(var(--blue-rgb), 0.35);
-  color: var(--gold-light);
-  text-shadow: 0 0 14px rgba(var(--gold-rgb), 0.7);
+  padding: 76px 100px 56px;
+  border-style: solid;
+  border-width: 0;
+  border-image: url("tuz-ui-title.png") 170 215 160 215 fill / 110.5px 139.75px 104px 139.75px stretch;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.4)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
-html[data-frame="4"] .site-header h1::before,
-html[data-frame="4"] .site-header h1::after {
+html[data-frame="4"] .title-plate::before {
   content: '';
   position: absolute;
-  top: 50%;
-  width: min(14vw, 170px);
-  height: 30px;
-  transform: translateY(-62%);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 30' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%238a3f14'/%3E%3Cstop offset='1' stop-color='%23ffb347'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 20H128' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M0 15H90' stroke='%23f2a64a' stroke-width='1' opacity='.5'/%3E%3Cpath d='M112 20c-4-5 1-9 3-13 1 5 6 7 4 13z' fill='%23ff5a2a'/%3E%3Cpath d='M126 20c-5-6 0-12 4-17 1 7 8 9 5 17z' fill='%23f2a64a'/%3E%3Cpath d='M141 20c-6-7 0-14 5-20 1 8 10 11 6 20z' fill='%23ffd27a'/%3E%3Cpath d='M160 16l6 4-6 4-6-4z' fill='%23ff5a2a' stroke='%23fde3b8' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.7));
+  inset: 0;
+  z-index: -1;
+  background:
+    url("tuz-ui-title-top.png") center top / 240.5px auto no-repeat,
+    url("tuz-ui-title-bot.png") center bottom / 179.4px auto no-repeat;
   pointer-events: none;
 }
 
-html[data-frame="4"] .site-header h1::before { right: calc(100% + 4px); transform: translateY(-62%) scaleX(-1); }
-html[data-frame="4"] .site-header h1::after { left: calc(100% + 4px); }
+html[data-frame="4"] .site-header h1 {
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(var(--blue-rgb), 0.6), 0 2px 4px #000;
+}
 
-/* Címkék: lefelé szűkülő, izzó szélű vastábla. */
+html[data-frame="4"] .subtitle { margin-top: 4px; }
+
+/* Címkék: repedezett obszidiáncsík izzó lávaereződéssel, a két végén parázskővel. */
 html[data-frame="4"] .step-label {
   position: relative;
   isolation: isolate;
   width: fit-content;
+  max-width: 100%;
   margin: 0 auto 10px;
-  padding: 4px 26px;
-  background: linear-gradient(90deg, var(--gold-dark), var(--blue) 50%, var(--gold-dark));
-  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%);
+  padding: 8px 50px;
+  border-style: solid;
+  border-width: 0;
+  border-image: url("tuz-ui-label.png") 40 115 41 fill / 16px 46px 16.4px stretch;
   font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.3)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
 
-html[data-frame="4"] .step-label::before {
+/* Lane gombok: tüskés lávavas, fent kis láng, lent parázskő (egyben méretezve);
+   a kiválasztottnak csak a belseje izzik, pontosan a belső peremet követve. */
+html[data-frame="4"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 17px 12px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("tuz-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="4"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.55)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="4"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="4"] .lane-btn img { width: 50%; }
+
+html[data-frame="4"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
   content: '';
   position: absolute;
-  inset: 2px;
+  inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(var(--steel-rgb), 0.95), var(--bg));
-  clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 11px 100%);
-}
-
-/* Lane gombok: sötét vas, alul parázsló izzás; a kiválasztott lángol. */
-html[data-frame="4"] .lane-btn {
-  border: 2px solid var(--gold-dark);
-  border-radius: 4px;
-  color: var(--text);
-  background:
-    radial-gradient(ellipse at 50% 120%, rgba(var(--blue-rgb), 0.35), transparent 60%),
-    linear-gradient(180deg, rgba(var(--steel-rgb), 0.5), rgba(var(--bg-rgb), 0.95));
-  box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), 0.25), inset 0 0 10px rgba(0, 0, 0, 0.7), 0 3px 10px rgba(0, 0, 0, 0.55);
+  border: 0 solid transparent;
+  border-image: url("tuz-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
 }
 
 html[data-frame="4"] .lane-buttons .lane-btn[aria-pressed="true"] {
-  border-color: var(--gold);
   color: #fff;
-  background:
-    radial-gradient(ellipse at 50% 110%, rgba(var(--blue-rgb), 0.75), rgba(var(--gold-rgb), 0.15) 55%, transparent 80%),
-    linear-gradient(180deg, rgba(var(--steel-rgb), 0.6), rgba(var(--bg-rgb), 0.95));
-  box-shadow: inset 0 0 14px rgba(var(--blue-rgb), 0.45), 0 0 18px rgba(var(--blue-rgb), 0.8);
+  background: none;
+  box-shadow: none;
 }
 
 /* Szerepkör gombok: vasgyűrű, belül parázsló perem. */
@@ -3374,29 +3404,72 @@ html[data-frame="4"] .search-box input:focus {
   box-shadow: inset 0 0 0 1px rgba(var(--blue-rgb), 0.6), 0 0 14px rgba(var(--blue-rgb), 0.6);
 }
 
-/* Panelek: kovácsolt vas, izzó belső perem, parázsló sarkok. */
-html[data-frame="4"] :is(.result, .history),
-html[data-frame="4"] .banner-content {
-  border: 2px solid var(--gold-dark);
-  border-radius: 6px;
-  box-shadow:
-    inset 0 0 0 3px rgba(var(--bg-rgb), 0.9),
-    inset 0 0 0 4px rgba(var(--blue-rgb), 0.4),
-    inset 0 -14px 30px rgba(var(--blue-rgb), 0.12),
-    0 0 26px rgba(var(--blue-rgb), 0.25),
-    0 8px 24px rgba(0, 0, 0, 0.55);
-}
-
+/* Panelek (build kártya, előzmények): lávavas keret izzó belső vonallal, a sarkokban
+   lángindák, fent-lent középen parázskő (tuz-ui-panel.png + -top/-bot). */
 html[data-frame="4"] :is(.result, .history) {
-  background:
-    radial-gradient(circle at 0 0, rgba(var(--blue-rgb), 0.35), transparent 28px),
-    radial-gradient(circle at 100% 0, rgba(var(--blue-rgb), 0.35), transparent 28px),
-    radial-gradient(circle at 0 100%, rgba(var(--blue-rgb), 0.35), transparent 28px),
-    radial-gradient(circle at 100% 100%, rgba(var(--blue-rgb), 0.35), transparent 28px),
-    linear-gradient(180deg, rgba(var(--bg2-rgb), 0.92), rgba(var(--bg-rgb), 0.95));
+  isolation: isolate;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("tuz-ui-panel.png") 165 152 152 155 fill / 82.5px 76px 76px 77.5px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.2)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
 }
 
+html[data-frame="4"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("tuz-ui-panel-top.png") center top / 41px auto no-repeat,
+    url("tuz-ui-panel-bot.png") center bottom / 41px auto no-repeat;
+  filter: none;
+}
+
+html[data-frame="4"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="4"] .history { padding: 40px 42px 42px; }
+html[data-frame="4"] .result { padding: 38px 34px 40px; }
+html[data-frame="4"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="4"] .build-card { border-top: 0; }
 html[data-frame="4"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: vékony lávavas keret izzó belső vonallal, a sarkokban kerek parázskővel,
+   fent középen főnix, lent parázskő; belül átlátszó, így a splash kép látszik
+   (tuz-ui-banner.png). A díszek egy ::before rétegen ülnek a keret (::after) fölött. */
+html[data-frame="4"] .champ-banner { margin: 66px auto 26px; padding: 0 36px; }
+
+html[data-frame="4"] .banner-content {
+  overflow: visible;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="4"] .banner-content::before,
+html[data-frame="4"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -61.2px -24px -30.6px;
+  pointer-events: none;
+}
+
+html[data-frame="4"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("tuz-ui-banner.png") 118 100 65 / 70.8px 60px 39px stretch;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="4"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("tuz-ui-banner-top.png") center top / 213.6px auto no-repeat,
+    url("tuz-ui-banner-bot.png") center bottom / 60px auto no-repeat;
+  filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.45));
+}
 
 /* ---------- Fényív téma (5): sugárzó fehér arany, ívek és fényudvar ---------- */
 html[data-frame="5"] .site-header h1 {
@@ -3516,12 +3589,9 @@ html[data-frame="5"] .wheel-wrap canvas {
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 90px 30px rgba(var(--gold-rgb), 0.25);
 }
 
-/* Keskeny képernyőn a címtábla szárnyai nem férnek el. */
+/* Keskeny képernyőn a Fényív címkéje kisebb. */
 @media (max-width: 700px) {
-  html[data-frame="4"] .site-header h1::before,
-  html[data-frame="4"] .site-header h1::after { display: none; }
-  html[data-frame="4"] .site-header h1 { padding: 6px 16px 8px; }
-  :is(html[data-frame="4"], html[data-frame="5"]) .step-label { padding-inline: 18px; font-size: 0.72rem; letter-spacing: 0.04em; }
+  html[data-frame="5"] .step-label { padding-inline: 18px; font-size: 0.72rem; letter-spacing: 0.04em; }
 }
 
 /* ==========================================================================
@@ -3846,7 +3916,7 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="3"] .step-label::before { background-size: 20px auto, 20px auto; }
   html[data-frame="3"] .history { padding: 30px 22px; border-image-width: 75.6px 73.5px 73.5px; }
   html[data-frame="3"] .result { padding: 28px 18px; border-image-width: 75.6px 73.5px 73.5px; }
-  html[data-frame="3"] :is(.result, .history)::before { background-size: 42px auto, 42px auto; }
+  html[data-frame="3"] :is(.result, .history)::before { background-size: 93.2px auto, 93.2px auto; }
 }
 
 @media (max-width: 600px) {
@@ -3860,5 +3930,28 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="3"] .banner-content::before,
   html[data-frame="3"] .banner-content::after { inset: -36px -18px -17px; }
   html[data-frame="3"] .banner-content::after { border-image-width: 49.6px 24.4px 26.9px; }
-  html[data-frame="3"] .banner-content::before { background-size: 151px auto, 97px auto, 22.7px auto, 22.7px auto; background-position: center top, center bottom, left 0 top calc(50% + 9.5px), right 0 top calc(50% + 9.5px); }
+  html[data-frame="3"] .banner-content::before { background-size: 151px auto, 97px auto, 22.7px auto, 22.7px auto; background-position: center top, center bottom, left 0 top calc(50% + 8.2px), right 0 top calc(50% + 8.2px); }
+}
+
+/* Tűz (4) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek. */
+@media (max-width: 700px) {
+  html[data-frame="4"] .title-plate { min-height: 167px; padding: 58px 62px 42px; border-image-width: 85px 107.5px 80px 107.5px; }
+  html[data-frame="4"] .title-plate::before { background-size: 185px auto, 138px auto; }
+  html[data-frame="4"] .step-label { padding: 7px 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 14.4px 41.4px 14.8px; }
+  html[data-frame="4"] .history { padding: 34px 32px 36px; border-image-width: 69.3px 63.8px 63.8px 65.1px; }
+  html[data-frame="4"] .result { padding: 32px 26px 34px; border-image-width: 69.3px 63.8px 63.8px 65.1px; }
+  html[data-frame="4"] :is(.result, .history)::before { background-size: 34.4px auto, 34.4px auto; }
+}
+
+@media (max-width: 600px) {
+  /* Mobilon a tábla nem nyúlik meg (a lángnyelvek torzulnának): pontosan a kép arányában
+     marad, a cím két sorba kerül, az alcím pedig a tábla alá. */
+  html[data-frame="4"] .title-plate { display: flex; flex-direction: column; justify-content: center; height: 167px; min-height: 0; margin-bottom: 50px; padding: 52px 60px 40px; }
+  html[data-frame="4"] .site-header h1 { font-size: 1.3rem; line-height: 1.25; }
+  html[data-frame="4"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px; font-size: 0.88rem; }
+  html[data-frame="4"] .champ-banner { margin: 46px auto 16px; padding: 0 24px; }
+  html[data-frame="4"] .banner-content::before,
+  html[data-frame="4"] .banner-content::after { inset: -42.8px -16.8px -21.4px; }
+  html[data-frame="4"] .banner-content::after { border-image-width: 49.6px 42px 27.3px; }
+  html[data-frame="4"] .banner-content::before { background-size: 149.5px auto, 42px auto; }
 }
