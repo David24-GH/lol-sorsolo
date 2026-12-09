@@ -2618,10 +2618,12 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="1"] .site-header,
   html[data-frame="3"] .site-header,
   html[data-frame="4"] .site-header,
+  html[data-frame="5"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
   html[data-frame="4"] .frame-picker,
+  html[data-frame="5"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -3479,66 +3481,114 @@ html[data-frame="4"] .banner-content::before {
   filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.45));
 }
 
-/* ---------- Fényív téma (5): sugárzó fehér arany, ívek és fényudvar ---------- */
-html[data-frame="5"] .site-header h1 {
+/* ---------- Fényív téma (5): sugárzó fehér arany, angyalszárnyak, fénygyűrűk ---------- */
+/* A képkeretek (fenyiv-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt
+   képek, 9 szeletes border-image-ként. A középső szakaszok egyenletes, sima csíkok, a középső
+   díszeket (fénygyűrűs csillag, kristályok, szárnyak) külön réteg teszi rá, a két végük a sima
+   csíkba úsztatva, így nyújtáskor semmi nem torzul. A fényudvart drop-shadow adja. */
+
+/* Címtábla: arany-elefántcsont tábla angyalszárnyakkal, fent fénygyűrűs csillag és kis tornyok,
+   lent kristály. Függőlegesen nem nyúlik (a szárnyak a teljes magasságot kitöltik). */
+html[data-frame="5"] .title-plate {
   position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
   width: fit-content;
+  max-width: 100%;
+  min-height: 285px;
   margin: 0 auto;
-  padding: 26px 10px 2px;
-  color: var(--gold-light);
-  text-shadow: 0 0 16px rgba(var(--gold-rgb), 0.8), 0 0 34px rgba(var(--blue-rgb), 0.35), 0 2px 4px rgba(0, 0, 0, 0.8);
+  padding: 134px 124px 70px;
+  border-style: solid;
+  border-width: 0;
+  border-image: url("fenyiv-ui-title.png") 200 262 150 fill / 160px 209.6px 120px 209.6px stretch;
+  filter: drop-shadow(0 0 14px rgba(var(--gold-rgb), 0.35)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
 }
 
-/* Fölötte fényív csillaggal, alatta vékony vonal. */
-html[data-frame="5"] .site-header h1::before {
+html[data-frame="5"] .title-plate::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(80vw, 420px);
-  height: 42px;
-  transform: translateX(-50%);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M30 39A220 220 0 0 1 270 39' fill='none' stroke='%23e9cf8f' stroke-width='1.4'/%3E%3Cpath d='M60 39A180 180 0 0 1 240 39' fill='none' stroke='%23e9cf8f' stroke-width='.8' opacity='.5'/%3E%3Cpath d='M150 0L152.5 7.5 160 10 152.5 12.5 150 20 147.5 12.5 140 10 147.5 7.5Z' fill='%23fffaf0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 0 6px rgba(var(--gold-rgb), 0.8));
+  inset: 0;
+  z-index: -1;
+  background:
+    url("fenyiv-ui-title-top.png") center top / 211.2px auto no-repeat,
+    url("fenyiv-ui-title-bot.png") center bottom / 211.2px auto no-repeat;
   pointer-events: none;
 }
 
-html[data-frame="5"] .site-header h1::after {
-  content: '';
-  display: block;
-  width: 70%;
-  height: 1px;
-  margin: 6px auto 0;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.8);
+html[data-frame="5"] .site-header h1 {
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--gold-rgb), 0.7), 0 2px 4px #000;
 }
 
-/* Címkék: lekerekített, áttetsző fénytábla vékony arany szegéllyel. */
+html[data-frame="5"] .subtitle { margin-top: 0; }
+
+/* Címkék: vékony arany csík, a két végén fénygyűrű csillaggal, fent-lent középen kristály. */
 html[data-frame="5"] .step-label {
+  position: relative;
+  isolation: isolate;
   width: fit-content;
+  max-width: 100%;
   margin: 0 auto 10px;
-  padding: 4px 22px;
-  border: 1px solid rgba(var(--gold-rgb), 0.8);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(var(--steel-rgb), 0.75), rgba(var(--bg-rgb), 0.85));
-  box-shadow: 0 0 12px rgba(var(--gold-rgb), 0.3), inset 0 1px 0 rgba(var(--gold-light-rgb), 0.25);
+  padding: 8px 52px;
+  border-style: solid;
+  border-width: 0;
+  border-image: url("fenyiv-ui-label.png") 40 125 37 fill / 16px 50px 14.8px stretch;
   font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 0 6px rgba(var(--gold-rgb), 0.3)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
 
-/* Lane gombok: ív alakú teteje, mint egy fénykapu; a kiválasztott sugárzik. */
+html[data-frame="5"] .step-label::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    url("fenyiv-ui-label-top.png") center top / 24px auto no-repeat,
+    url("fenyiv-ui-label-bot.png") center bottom / 24px auto no-repeat;
+  pointer-events: none;
+}
+
+/* Lane gombok: elefántcsont-arany keret türkiz belső vonallal, fent csillag, lent kristály
+   (egyben méretezve); a kiválasztottnak csak a belseje izzik, a belső peremet követve. */
 html[data-frame="5"] .lane-btn {
-  border: 1.5px solid rgba(var(--gold-rgb), 0.85);
-  border-radius: 24px 24px 6px 6px;
+  position: relative;
+  isolation: isolate;
+  padding: 16px 12px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("fenyiv-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
   color: var(--text);
-  background: linear-gradient(180deg, rgba(var(--steel-rgb), 0.6), rgba(var(--bg-rgb), 0.9));
-  box-shadow: inset 0 1px 0 rgba(var(--gold-light-rgb), 0.3), 0 0 10px rgba(var(--gold-rgb), 0.15), 0 3px 10px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="5"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--gold-rgb), 0.55)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="5"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="5"] .lane-btn img { width: 50%; }
+
+html[data-frame="5"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("fenyiv-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
 }
 
 html[data-frame="5"] .lane-buttons .lane-btn[aria-pressed="true"] {
-  border-color: var(--gold-light);
   color: #fff;
-  background: radial-gradient(circle at 50% 30%, rgba(var(--gold-light-rgb), 0.35), rgba(var(--blue-rgb), 0.12) 55%, rgba(var(--bg-rgb), 0.9) 85%);
-  box-shadow: inset 0 0 14px rgba(var(--gold-light-rgb), 0.35), 0 0 20px rgba(var(--gold-rgb), 0.75);
+  background: none;
+  box-shadow: none;
 }
 
 /* Szerepkör gombok: vékony arany gyűrű, körülötte fényudvar. */
@@ -3570,37 +3620,80 @@ html[data-frame="5"] .search-box input:focus {
   box-shadow: 0 0 16px rgba(var(--gold-rgb), 0.6), inset 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* Panelek: ívelt tetejű fénykapu, vékony kettős arany szegély. */
-html[data-frame="5"] :is(.result, .history),
-html[data-frame="5"] .banner-content {
-  border: 1.5px solid rgba(var(--gold-rgb), 0.9);
-  box-shadow:
-    inset 0 0 0 3px rgba(var(--bg-rgb), 0.85),
-    inset 0 0 0 4px rgba(var(--gold-rgb), 0.3),
-    inset 0 20px 40px -20px rgba(var(--gold-light-rgb), 0.18),
-    0 0 26px rgba(var(--gold-rgb), 0.22),
-    0 8px 24px rgba(0, 0, 0, 0.5);
-}
-
+/* Panelek (build kártya, előzmények): gótikus tornyos sarkok türkiz üvegablakokkal, körben
+   türkiz belső fényvonal, fent-lent középen kristály (fenyiv-ui-panel.png + -top/-bot). */
 html[data-frame="5"] :is(.result, .history) {
-  border-radius: 28px 28px 10px 10px;
-  background: linear-gradient(180deg, rgba(var(--bg2-rgb), 0.88), rgba(var(--bg-rgb), 0.92));
+  isolation: isolate;
+  min-height: 142px; /* legalább a keret felső + alsó szelete, különben összenyomódna */
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("fenyiv-ui-panel.png") 175 105 140 fill / 78.75px 47.25px 63px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--gold-rgb), 0.18)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
 }
 
-html[data-frame="5"] :is(.result, .history)::before,
-html[data-frame="5"] :is(.result, .history)::after { filter: drop-shadow(0 0 6px rgba(var(--gold-rgb), 1)); }
+html[data-frame="5"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("fenyiv-ui-panel-top.png") center top / 81px auto no-repeat,
+    url("fenyiv-ui-panel-bot.png") center bottom / 81px auto no-repeat;
+  filter: none;
+}
 
-html[data-frame="5"] .banner-content { border-radius: 16px; }
-html[data-frame="5"] .history-entry { border-radius: 12px; }
+html[data-frame="5"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="5"] .history { padding: 46px 34px 40px; }
+html[data-frame="5"] .result { padding: 44px 30px 38px; }
+html[data-frame="5"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="5"] .build-card { border-top: 0; }
+html[data-frame="5"] .history-entry { border-radius: 10px; }
+
+/* Champion banner: vékony arany-elefántcsont keret indás sarkokkal, fent középen kitárt
+   angyalszárnyak, lent és oldalt kristály; belül átlátszó, így a splash kép látszik
+   (fenyiv-ui-banner.png). A díszek egy ::before rétegen ülnek a keret (::after) fölött. */
+html[data-frame="5"] .champ-banner { margin: 64px auto 26px; padding: 0 36px; }
+
+html[data-frame="5"] .banner-content {
+  overflow: visible;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: inset 0 0 30px rgba(var(--gold-rgb), 0.1), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="5"] .banner-content::before,
+html[data-frame="5"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -54.6px -28.2px -29.4px;
+  pointer-events: none;
+}
+
+html[data-frame="5"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("fenyiv-ui-banner.png") 130 100 95 / 78px 60px 57px stretch;
+  filter: drop-shadow(0 0 10px rgba(var(--gold-rgb), 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="5"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("fenyiv-ui-banner-top.png") center top / 348px auto no-repeat,
+    url("fenyiv-ui-banner-bot.png") center bottom / 96px auto no-repeat,
+    url("fenyiv-ui-banner-left.png") left 0 top calc(50% + 12.6px) / 37.2px auto no-repeat,
+    url("fenyiv-ui-banner-right.png") right 0 top calc(50% + 12.6px) / 37.2px auto no-repeat;
+  filter: drop-shadow(0 0 8px rgba(var(--gold-rgb), 0.45));
+}
 
 html[data-frame="5"] .wheel-wrap canvas {
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 90px 30px rgba(var(--gold-rgb), 0.25);
 }
 
-/* Keskeny képernyőn a Fényív címkéje kisebb. */
-@media (max-width: 700px) {
-  html[data-frame="5"] .step-label { padding-inline: 18px; font-size: 0.72rem; letter-spacing: 0.04em; }
-}
 
 /* ==========================================================================
    Díszített témák – 6–21. keret. Mindegyik saját, képgenerátorral készült
@@ -3964,4 +4057,29 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="4"] .banner-content::after { inset: -42.8px -16.8px -21.4px; }
   html[data-frame="4"] .banner-content::after { border-image-width: 49.6px 42px 27.3px; }
   html[data-frame="4"] .banner-content::before { background-size: 149.5px auto, 42px auto; }
+}
+
+/* Fényív (5) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek. */
+@media (max-width: 700px) {
+  html[data-frame="5"] .title-plate { min-height: 178px; padding: 80px 74px 42px; border-image-width: 100px 131px 75px 131px; }
+  html[data-frame="5"] .title-plate::before { background-size: 132px auto, 132px auto; }
+  html[data-frame="5"] .step-label { padding: 7px 46px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 14.4px 45px 13.3px; }
+  html[data-frame="5"] .step-label::before { background-size: 21.6px auto, 21.6px auto; }
+  html[data-frame="5"] :is(.result, .history) { min-height: 120px; border-image-width: 66.5px 39.9px 53.2px; }
+  html[data-frame="5"] .history { padding: 40px 26px 34px; }
+  html[data-frame="5"] .result { padding: 38px 22px 34px; }
+  html[data-frame="5"] :is(.result, .history)::before { background-size: 68.4px auto, 68.4px auto; }
+}
+
+@media (max-width: 600px) {
+  /* Mobilon a tábla nem nyúlik meg (a szárnyak torzulnának): pontosan a kép arányában
+     marad, a cím két sorba kerül, az alcím pedig a tábla alá. */
+  html[data-frame="5"] .title-plate { display: flex; flex-direction: column; justify-content: center; height: 178px; min-height: 0; margin-bottom: 50px; padding: 78px 86px 38px; }
+  html[data-frame="5"] .site-header h1 { font-size: 1.2rem; line-height: 1.2; }
+  html[data-frame="5"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px; font-size: 0.88rem; }
+  html[data-frame="5"] .champ-banner { margin: 46px auto 16px; padding: 0 24px; }
+  html[data-frame="5"] .banner-content::before,
+  html[data-frame="5"] .banner-content::after { inset: -38.2px -19.7px -20.6px; }
+  html[data-frame="5"] .banner-content::after { border-image-width: 54.6px 42px 39.9px; }
+  html[data-frame="5"] .banner-content::before { background-size: 243.6px auto, 67.2px auto, 26px auto, 26px auto; background-position: center top, center bottom, left 0 top calc(50% + 8.8px), right 0 top calc(50% + 8.8px); }
 }
