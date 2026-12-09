@@ -2416,7 +2416,7 @@ html[data-frame="2"] .step-label {
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
 
-/* Lane gombok: szegecselt sárgaréz csempe (zaun-ui-lane.png);
+/* Lane gombok: nyolcszögű sárgaréz csempe, felül zölden izzó fiolával (zaun-ui-lane.png);
    a kiválasztott belül és kívül zölden izzik. */
 html[data-frame="2"] .lane-btn {
   position: relative;
@@ -2424,7 +2424,7 @@ html[data-frame="2"] .lane-btn {
   padding: 12px 4px 12px;
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("zaun-ui-lane.png") 56 fill / 19px round;
+  border-image: url("zaun-ui-lane.png") 58 fill / 20px stretch;
   background: none;
   color: var(--text);
   text-shadow: 0 1px 2px #000;
@@ -2442,7 +2442,7 @@ html[data-frame="2"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 
 html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
   content: '';
   position: absolute;
-  inset: 9px;
+  inset: 10px;
   z-index: -1;
   background: radial-gradient(circle at 50% 42%, rgba(var(--blue-rgb), 0.5), rgba(var(--blue-rgb), 0.08) 70%);
   box-shadow: inset 0 0 0 1px rgba(var(--blue-rgb), 0.85), inset 0 0 10px rgba(var(--blue-rgb), 0.6);
@@ -2587,12 +2587,19 @@ html[data-frame="2"] .wheel-wrap canvas {
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 90px 30px rgba(var(--blue-rgb), 0.25);
 }
 
+/* A széles címtábla közepes szélességen már a bal felső keretválasztóba és a
+   jobb felső eszközökbe lógna: ilyenkor azok egy sorba kerülnek, a tábla alájuk. */
+@media (max-width: 1180px) and (min-width: 601px) {
+  html[data-frame="2"] .site-header { padding-top: 72px; }
+  html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
+}
+
 /* Keskeny képernyőn kisebb képkeretek, hogy több hely jusson a szövegnek. */
 @media (max-width: 700px) {
   html[data-frame="2"] .title-plate { padding: 16px 44px 18px; border-image-width: 17px 40px; }
   html[data-frame="2"] .step-label { padding: 4px 26px 5px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 5px 22px; }
-  html[data-frame="2"] .lane-btn { border-image-width: 15px; padding: 10px 2px 10px; }
-  html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before { inset: 7px; }
+  html[data-frame="2"] .lane-btn { border-image-width: 16px; padding: 10px 2px 10px; }
+  html[data-frame="2"] .lane-buttons .lane-btn[aria-pressed="true"]::before { inset: 8px; }
   html[data-frame="2"] .history { padding: 24px 22px 22px; border-image-width: 33px 40px; }
   html[data-frame="2"] .result { border-image-width: 33px 40px; }
 }
