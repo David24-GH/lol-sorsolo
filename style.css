@@ -3526,7 +3526,7 @@ html[data-frame="4"] .banner-content::before {
    háromszög helyett; a széles szárnyak miatt nagyobb, hogy a farok elég hosszú legyen. */
 html[data-frame="4"] .wheel-wrap .pointer {
   --pw: clamp(40px, 17cqw, 72px);
-  top: calc(var(--pw) * -0.85);            /* a farktoll kb. a magassága felével ér a kerékbe */
+  top: calc(var(--pw) * -1);            /* a farktoll kb. a magassága felével ér a kerékbe */
   width: var(--pw);
   height: calc(var(--pw) * 1.69);           /* a kép aránya: 142 × 240 */
   border: 0;
