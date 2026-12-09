@@ -3694,7 +3694,7 @@ html[data-frame="5"] .banner-content::before {
    a háromszög helyett; a hegye ott áll, ahol a régi háromszögé. */
 html[data-frame="5"] .wheel-wrap .pointer {
   --pw: clamp(18px, 7cqw, 32px);
-  top: calc(var(--pw) * -2.9);              /* a hegy kb. egy nyílszélességnyire ér a kerékbe */
+  top: calc(var(--pw) * -2.2);              /* a hegy kb. másfél nyílszélességnyire ér a kerékbe */
   width: var(--pw);
   height: calc(var(--pw) * 3.871);          /* a kép aránya: 62 × 240 */
   border: 0;
