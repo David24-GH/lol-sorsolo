@@ -775,7 +775,10 @@
     // Fölötte és alatta hely a díszeknek, hogy ne lógjanak a szűrőkre és a feliratra.
     const above = (FRAME_HOLE.cy - frame.minY) * scale - r;
     const below = (frame.maxY - FRAME_HOLE.cy) * scale - r;
-    wrap.style.marginTop = `${Math.max(24, above + 12)}px`;
+    // A mutató is kilóghat felfelé (a Fényív mutatója magas torony): annak is legyen hely.
+    const pointer = wrap.querySelector('.pointer');
+    const pointerAbove = pointer ? -pointer.offsetTop : 0;
+    wrap.style.marginTop = `${Math.max(24, above + 12, pointerAbove + 12)}px`;
     wrap.style.marginBottom = `${Math.max(0, below)}px`;
   }
 
