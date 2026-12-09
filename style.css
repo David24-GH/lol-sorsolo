@@ -3670,13 +3670,13 @@ html[data-frame="5"] .banner-content::before,
 html[data-frame="5"] .banner-content::after {
   content: '';
   position: absolute;
-  inset: -54.6px -28.2px -29.4px;
+  inset: -49.2px -26.4px -29.4px;
   pointer-events: none;
 }
 
 html[data-frame="5"] .banner-content::after {
   border: 0 solid transparent;
-  border-image: url("fenyiv-ui-banner.png") 130 100 95 / 78px 60px 57px stretch;
+  border-image: url("fenyiv-ui-banner.png") 130 110 92 / 78px 66px 55.2px stretch;
   filter: drop-shadow(0 0 10px rgba(var(--gold-rgb), 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
@@ -3684,9 +3684,9 @@ html[data-frame="5"] .banner-content::before {
   z-index: 1;
   background:
     url("fenyiv-ui-banner-top.png") center top / 348px auto no-repeat,
-    url("fenyiv-ui-banner-bot.png") center bottom / 96px auto no-repeat,
-    url("fenyiv-ui-banner-left.png") left 0 top calc(50% + 12.6px) / 37.2px auto no-repeat,
-    url("fenyiv-ui-banner-right.png") right 0 top calc(50% + 12.6px) / 37.2px auto no-repeat;
+    url("fenyiv-ui-banner-bot.png") center bottom / 84px auto no-repeat,
+    url("fenyiv-ui-banner-left.png") left 0 top calc(50% + 9.9px) / 42px auto no-repeat,
+    url("fenyiv-ui-banner-right.png") right 0 top calc(50% + 9.9px) / 42px auto no-repeat;
   filter: drop-shadow(0 0 8px rgba(var(--gold-rgb), 0.45));
 }
 
@@ -4079,7 +4079,7 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="5"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px; font-size: 0.88rem; }
   html[data-frame="5"] .champ-banner { margin: 46px auto 16px; padding: 0 24px; }
   html[data-frame="5"] .banner-content::before,
-  html[data-frame="5"] .banner-content::after { inset: -38.2px -19.7px -20.6px; }
-  html[data-frame="5"] .banner-content::after { border-image-width: 54.6px 42px 39.9px; }
-  html[data-frame="5"] .banner-content::before { background-size: 243.6px auto, 67.2px auto, 26px auto, 26px auto; background-position: center top, center bottom, left 0 top calc(50% + 8.8px), right 0 top calc(50% + 8.8px); }
+  html[data-frame="5"] .banner-content::after { inset: -34.4px -18.5px -20.6px; }
+  html[data-frame="5"] .banner-content::after { border-image-width: 54.6px 46.2px 38.6px; }
+  html[data-frame="5"] .banner-content::before { background-size: 243.6px auto, 58.8px auto, 29.4px auto, 29.4px auto; background-position: center top, center bottom, left 0 top calc(50% + 6.9px), right 0 top calc(50% + 6.9px); }
 }
