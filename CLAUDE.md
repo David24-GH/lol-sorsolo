@@ -1,0 +1,89 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+"LoL Champion Sorsoló": a static, dependency-free web page (vanilla HTML/CSS/JS, no build step, no package.json, no tests, no linter). You pick a lane, spin a wheel for a League of Legends champion, then spin a second wheel for a "fun build" (items, runes, summoner spells, skill order). UI text, code comments, README and commit messages are in **Hungarian**. Keep that convention.
+
+## Running and deploying
+
+- Local server: `powershell -ExecutionPolicy Bypass -File serve.ps1` serves http://localhost:8792. The workspace launch config `..\.claude\launch.json` defines it as the preview named `lol-sorsolo`. Any static server works.
+- The page fetches all game data at runtime, so it needs internet access.
+- Deploy: every push to `main` deploys automatically to Vercel at https://lol-sorsolo.vercel.app/, so **a push goes live**. Commit locally and push only when the user asks. To check a deploy, read the commit status with `gh api repos/David24-GH/lol-sorsolo/commits/<sha>/status` (context "Vercel"). Then fetch the live `script.js` and confirm it contains the new code.
+- The deployable files are `index.html`, `style.css`, `themes.js`, `i18n.js`, `script.js` and the background images (`*-bg.jpg`, `bg-<n>.jpg`). `serve.ps1` is for local use only.
+
+## Load order and file roles
+
+- `themes.js` loads in `<head>`. It applies the saved frame's color theme before first paint, so there is no flash. It also exposes `window.applyLolTheme`, `window.lolThemePalette`, `window.LOL_THEME` (the palette in use, which canvas drawing and particles read) and color helpers.
+- `i18n.js` and then `script.js` load at the end of `<body>`.
+- `i18n.js` defines `window.LOL_TEXT.{hu,en}` and `window.LOL_BUILD_TEXT.en`.
+  - Values may be functions. `t(key, ...args)` calls them with the args.
+  - In HTML, `data-i18n`, `data-i18n-ph` and `data-i18n-aria` mark translatable text, placeholders and aria-labels.
+  - Switching language reloads the page. `sessionStorage` (`lolSorsolo.resume`) restores the open entry and tab.
+- `script.js` is one IIFE (~3.2k lines) split into sections marked `// ---------- <Név> ----------`. The final `loadData();` starts everything.
+
+## External data (fetched at runtime)
+
+- **Riot Data Dragon** (latest version, `hu_HU` or `en_US`): champions, items, runes, summoner spells, icons and splash art.
+- **CommunityDragon**:
+  - stat shards (`perks.json`), role and lane icons;
+  - champion-select voice and SFX, and the wheel sounds (reroll, thumbnail-click, lock-in) under `rcp-fe-lol-champ-select/.../sounds/`;
+  - the 21 level-border images at `rcp-fe-lol-static-assets/global/default/images/uikit/themed-borders/theme-<n>-border.png`.
+- Champion → region: a static snapshot (`REGION_CHAMPS`) of Riot Universe data (`universe-meeps.leagueoflegends.com/v1/en_us/search/index.json`, field `associated-faction-slug`). Universe slugs differ from Data Dragon ids for `MonkeyKing` (Wukong) and `Renata`.
+
+## Build generation (big picture)
+
+- `profileOf(champ)` derives AP/AD/tank/melee/mana traits from Riot `info`, tags and range, adjusted by override sets: `AP_EXTRA`, `AD_EXTRA`, `AP_EXCLUDE`, `CRIT_EXTRA`, `ONHIT_EXTRA`, `APTANK_EXTRA`, `INFO_FIX`, …
+- `BUILDS` holds the 13 build types. Each has:
+  - `pool` (item ids; may be per profile kind `{ap, ad, tank}`) and an optional `rangedPool`;
+  - `must`, `boots`, `keystones`, `shards`;
+  - `ok(profile)`, which decides whether a champion gets that build.
+- Some builds use curated champion lists instead of heuristics: `MS_CHAMPS`, `HASTE_CHAMPS`, `TANK_CHAMPS`, `HP_CHAMPS`, `LIFESTEAL_CHAMPS`. `EXTRA_BUILDS` adds community fun builds per champion.
+- Lane rules:
+  - `LANE_BANS` removes champions from a lane.
+  - `LANE_UNLOCKS` re-allows specific champions on a banned lane, but those get **only** their `EXTRA_BUILDS`.
+- `buildsFor(champ, lane)` picks the eligible builds. `makeFullBuild` → `chooseItems` assembles the build:
+  - the lane decides the item count (top/jungle/mid 5, bot 6, support 4, plus boots, starter or support item);
+  - `FIRST_ITEMS` (Hubris, Heartsteel) always go first;
+  - mutually exclusive items (`GROUP_COMPONENTS`, `MANUAL_GROUPS`) are not combined;
+  - it also picks a "+1" alternative item (`alt`).
+- History entries are `{ id, c, l, b, full }`, where `full` is a `serializeBuild` snapshot so `restoreBuild` can recall the exact build. Favorites reuse the same entry ids.
+
+## Frames, themes and challenges
+
+- `FRAMES`: the 21 level borders. All share the same hole geometry (`FRAME_HOLE`) and have a per-frame visible bbox. `layoutFrame()` sizes the wheel so the whole frame fits the column and the screen, with a max zoom of 1.6 because the source images are only 512 px.
+- `themes.js` `THEMES[1..21]` are palettes: `gold`, `goldLight`, `goldDark`, `accent`, `bg`, `bg2`, `panel`, `border`, `text`, `muted`.
+  - They become CSS variables on `:root` (`--gold`, `--blue` for the accent, `--bg-2`, …), plus `-rgb` triplets for `rgba(var(--gold-rgb), a)`.
+  - Frame 0, "no frame", uses the original palette (`BASE`).
+  - **Don't hard-code theme colors in `style.css`.** Use the variables so every theme applies.
+- Per-frame decoration in `style.css`:
+  - frames 1–5 (Piltover, Zaun, Hextech, Tűz, Fényív) have bespoke blocks keyed on `html[data-frame="<n>"]`;
+  - frames 6–21 share generic rules keyed on `html[data-decor="<family>"]`. The families are spikes, crystal, leaves, waves, rays and runes; `DECOR` in `themes.js` assigns them. Each frame sets `--decor-bg` and `--decor-icon` (an SVG mask);
+  - the backgrounds were made with an image generator and saved as compressed JPEGs.
+- Challenges (`CHALLENGES` in `script.js`): every frame starts locked.
+  - The user marks each rolled build as Győzelem (win) or Vereség (loss) on the build card. Recording is permanent: one result per entry, no undo.
+  - Only wins count, except `played: true` (the Hextech starter) and frame 21 (all other frames unlocked).
+  - `checkUnlocks()` persists unlocks and queues the fullscreen unlock animation.
+  - While a regional frame is locked, clicking it in the picker turns on a "challenge wheel" (`regionFrame`) that holds only that region's champions. It turns off when the frame unlocks.
+- localStorage keys are all `lolSorsolo.*`: `history`, `favorites`, `frame`, `unlocked`, `games`, `regionWheel`, `lane`, `sound`, `volume`, `lang`, `ideas`.
+
+## Verifying changes
+
+There is no test suite. What has worked:
+
+- **Build-logic simulation**:
+  1. In a browser tab on the local server, fetch `script.js`.
+  2. Replace the trailing `loadData();\n})();` with code that exposes internals: `window.__T = { buildsFor, makeFullBuild, LANES, BUILDS, get champions() { return champions; }, ready: loadData() }; })();`.
+  3. Run it with `new Function(src)()`, then `await __T.ready`.
+  4. Loop over every champion × lane × build and check the invariants: item counts per lane, no duplicate or conflicting items, Hubris and Heartsteel first, at least 2 builds per champion (`LANE_UNLOCKS` lanes excepted).
+- **UI checks** in the browser preview, using the desktop, `mobile` (375 px) and narrow widths. Also check `document.documentElement.scrollWidth` against `clientWidth` for horizontal overflow; decorative pseudo-elements have caused it before, which is why wheel glows are `box-shadow`s.
+- **Screenshots of a given theme**:
+  1. Create a temporary `_frametest.html` that sets `lolSorsolo.frame`, `lolSorsolo.unlocked` and the other keys, then redirects to `/`.
+  2. Load it with headless Edge (`msedge --headless=new --user-data-dir=<temp> --window-size=1400,1000 --virtual-time-budget=9000 --screenshot=...`). Headless Edge can't render narrower than about 500 px.
+  3. Delete `_frametest.html` afterwards.
+- The browser preview shares localStorage with the user's own tabs. Back up and restore the `lolSorsolo.*` keys around any test that writes them (history, games, unlocks, frame).
+
+## Docs
+
+`README.md` (Hungarian) documents the features and has a "Testreszabás" table mapping each kind of tweak to the constant that controls it. Update it when you add or change features.
