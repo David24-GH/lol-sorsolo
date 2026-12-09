@@ -3261,7 +3261,7 @@ html[data-frame="3"] .banner-content::before {
   z-index: 1;
   background:
     url("hextech-ui-banner-top.png") center top / 229px auto no-repeat,
-    url("hextech-ui-banner-bot.png") center bottom / 99px auto no-repeat,
+    url("hextech-ui-banner-bot.png") center bottom / 155px auto no-repeat,
     url("hextech-ui-banner-left.png") left 0 top calc(50% + 20px) / 32px auto no-repeat,
     url("hextech-ui-banner-right.png") right 0 top calc(50% + 20px) / 32px auto no-repeat;
   filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.55));
@@ -3851,5 +3851,5 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="3"] .banner-content::before,
   html[data-frame="3"] .banner-content::after { inset: -32px -13px -12px; }
   html[data-frame="3"] .banner-content::after { border-image-width: 54.6px 37.8px 23.1px; }
-  html[data-frame="3"] .banner-content::before { background-size: 155px auto, 67px auto, 22px auto, 22px auto; background-position: center top, center bottom, left 0 top calc(50% + 14px), right 0 top calc(50% + 14px); }
+  html[data-frame="3"] .banner-content::before { background-size: 155px auto, 105px auto, 22px auto, 22px auto; background-position: center top, center bottom, left 0 top calc(50% + 14px), right 0 top calc(50% + 14px); }
 }
