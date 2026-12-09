@@ -325,15 +325,19 @@ body {
 
 .role-buttons {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 56px));
+  /* Egész pixeles oszlopok és hézag: a tört pixelek miatt a gyűrű és az ikon
+     eltérően kerekedett, és az ikon elcsúszottnak látszott. */
+  grid-template-columns: repeat(6, 56px);
   justify-content: center;
-  gap: clamp(4px, 1.5vw, 10px);
+  gap: 10px;
 }
 
 .role-btn {
+  display: grid;
+  place-items: center;
   aspect-ratio: 1;
   width: 100%;
-  padding: 14%;
+  padding: 0;
   border: 2px solid var(--gold-dark);
   background: rgba(var(--bg2-rgb), 0.6);
   border-radius: 50%;
@@ -343,11 +347,21 @@ body {
 
 .role-btn img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   opacity: 0.85;
   transition: filter 0.15s, opacity 0.15s;
+}
+
+@media (max-width: 440px) {
+  .role-buttons { grid-template-columns: repeat(6, 46px); gap: 6px; }
+  .role-btn img { width: 30px; height: 30px; }
+}
+
+@media (max-width: 350px) {
+  .role-buttons { grid-template-columns: repeat(6, 40px); gap: 5px; }
+  .role-btn img { width: 26px; height: 26px; }
 }
 
 /* Ha van kiválasztott szerepkör, a többi elszürkül. */
@@ -3633,3 +3647,11 @@ html[data-decor] .wheel-wrap canvas {
   html[data-decor] .step-label { padding-inline: 18px; font-size: 0.72rem; letter-spacing: 0.04em; }
 }
 
+
+/* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
+   (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
+@media (max-width: 860px) {
+  .frame-btn { width: 42px; padding: 0; justify-content: center; }
+  html[data-frame] .frame-btn::before,
+  html[data-decor] .frame-btn::before { margin-left: 0; }
+}
