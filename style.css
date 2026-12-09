@@ -3204,7 +3204,7 @@ html[data-frame="3"] :is(.result, .history) {
   isolation: isolate;
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("hextech-ui-panel.png") 130 110 115 fill / 65px 55px 57.5px stretch;
+  border-image: url("hextech-ui-panel.png") 210 175 190 fill / 105px 87.5px 95px stretch;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.22)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -3841,8 +3841,8 @@ html[data-decor] .wheel-wrap canvas {
   html[data-frame="3"] .title-plate::before { background-size: 83px auto, 47px auto; }
   html[data-frame="3"] .step-label { padding: 7px 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 15px 41.4px; }
   html[data-frame="3"] .step-label::before { background-size: 21px auto, 21px auto; }
-  html[data-frame="3"] .history { padding: 30px 22px; border-image-width: 54.6px 46.2px 48.3px; }
-  html[data-frame="3"] .result { padding: 28px 18px; border-image-width: 54.6px 46.2px 48.3px; }
+  html[data-frame="3"] .history { padding: 30px 22px; border-image-width: 88.2px 73.5px 79.8px; }
+  html[data-frame="3"] .result { padding: 28px 18px; border-image-width: 88.2px 73.5px 79.8px; }
   html[data-frame="3"] :is(.result, .history)::before { background-size: 67px auto, 67px auto; }
 }
 
