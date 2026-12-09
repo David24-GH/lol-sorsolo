@@ -2541,6 +2541,9 @@ html[data-frame="2"] .history { padding: 30px 32px 34px; }
 html[data-frame="2"] .result { padding: 16px 16px 18px; }
 html[data-frame="2"] .result-placeholder { padding: 34px 20px; }
 
+/* A build típusának színes felső csíkja a Zaun keretben a felső csőbe lógna: itt nincs. */
+html[data-frame="2"] .build-card { border-top: 0; }
+
 /* A champion banner marad a korábbi, CSS-sel rajzolt kettős keretnél. */
 html[data-frame="2"] .banner-content {
   border: 2px solid var(--gold-dark);
