@@ -3067,7 +3067,7 @@ html[data-frame="5"] {
 }
 
 /* ---------- Hextech téma (3): bronz gépezet, hatszögek, kék hextech energia ---------- */
-/* A képkeretek (hextech-ui-*.png) a GPT image-dzsel készült javaslatképekből vannak kivágva,
+/* A képkeretek (hextech-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt képek,
    9 szeletes border-image-ként. A középső szakaszok egyenletes, sima csíkok, a középső
    díszeket (rúnagyűrű, kristályok) külön réteg teszi rá, így nyújtáskor semmi nem torzul.
    A kivágásnál elveszett kék fényudvart drop-shadow pótolja. */
@@ -3079,10 +3079,10 @@ html[data-frame="3"] .title-plate {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  padding: 58px 84px 42px;
+  padding: 76px 104px 50px;
   border-style: solid;
   border-width: 0;
-  border-image: url("hextech-ui-title.png") 150 240 fill / 82.5px 132px stretch;
+  border-image: url("hextech-ui-title.png") 150 262 150 265 fill / 97.5px 170.3px 97.5px 172.25px stretch;
   filter: drop-shadow(0 0 12px rgba(var(--blue-rgb), 0.45)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
@@ -3092,8 +3092,8 @@ html[data-frame="3"] .title-plate::before {
   inset: 0;
   z-index: -1;
   background:
-    url("hextech-ui-title-top.png") center top / 126.5px auto no-repeat,
-    url("hextech-ui-title-bot.png") center bottom / 71.5px auto no-repeat;
+    url("hextech-ui-title-top.png") center top / 177.5px auto no-repeat,
+    url("hextech-ui-title-bot.png") center bottom / 140.4px auto no-repeat;
   pointer-events: none;
 }
 
@@ -3114,7 +3114,7 @@ html[data-frame="3"] .step-label {
   padding: 8px 52px;
   border-style: solid;
   border-width: 0;
-  border-image: url("hextech-ui-label.png") 42 115 fill / 17.6px 48.3px stretch;
+  border-image: url("hextech-ui-label.png") 40 115 fill / 16px 46px stretch;
   font-weight: 700;
   text-shadow: 0 1px 2px #000;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
@@ -3126,8 +3126,8 @@ html[data-frame="3"] .step-label::before {
   inset: 0;
   z-index: -1;
   background:
-    url("hextech-ui-label-top.png") center top / 25px auto no-repeat,
-    url("hextech-ui-label-bot.png") center bottom / 25px auto no-repeat;
+    url("hextech-ui-label-top.png") center top / 22.4px auto no-repeat,
+    url("hextech-ui-label-bot.png") center bottom / 22.4px auto no-repeat;
   pointer-events: none;
 }
 
@@ -3136,7 +3136,9 @@ html[data-frame="3"] .step-label::before {
 html[data-frame="3"] .lane-btn {
   position: relative;
   isolation: isolate;
-  padding: 15px 8px 14px;
+  padding: 14px 12px 19px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
   border: 0 solid transparent;
   border-radius: 0;
   border-image: url("hextech-ui-lane.png") 50% fill / 50% stretch;
@@ -3153,6 +3155,7 @@ html[data-frame="3"] .lane-btn:hover:not(:disabled) {
 }
 
 html[data-frame="3"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="3"] .lane-btn img { width: 50%; }
 
 html[data-frame="3"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
   content: '';
@@ -3204,7 +3207,7 @@ html[data-frame="3"] :is(.result, .history) {
   isolation: isolate;
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("hextech-ui-panel.png") 210 175 190 fill / 105px 87.5px 95px stretch;
+  border-image: url("hextech-ui-panel.png") 180 175 175 fill / 90px 87.5px 87.5px stretch;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.22)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -3218,8 +3221,8 @@ html[data-frame="3"] :is(.result, .history)::before {
   z-index: -1;
   transform: none;
   background:
-    url("hextech-ui-panel-top.png") center top / 80px auto no-repeat,
-    url("hextech-ui-panel-bot.png") center bottom / 80px auto no-repeat;
+    url("hextech-ui-panel-top.png") center top / 50px auto no-repeat,
+    url("hextech-ui-panel-bot.png") center bottom / 50px auto no-repeat;
   filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.6));
 }
 
@@ -3247,23 +3250,23 @@ html[data-frame="3"] .banner-content::before,
 html[data-frame="3"] .banner-content::after {
   content: '';
   position: absolute;
-  inset: -48.5px -20.6px -19.3px;
+  inset: -51px -25.8px -24px;
   pointer-events: none;
 }
 
 html[data-frame="3"] .banner-content::after {
   border: 0 solid transparent;
-  border-image: url("hextech-ui-banner.png") 130 90 55 / 80.6px 55.8px 34.1px stretch;
+  border-image: url("hextech-ui-banner.png") 118 58 64 / 70.8px 34.8px 38.4px stretch;
   filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
 html[data-frame="3"] .banner-content::before {
   z-index: 1;
   background:
-    url("hextech-ui-banner-top.png") center top / 229px auto no-repeat,
-    url("hextech-ui-banner-bot.png") center bottom / 155px auto no-repeat,
-    url("hextech-ui-banner-left.png") left 0 top calc(50% + 20px) / 32px auto no-repeat,
-    url("hextech-ui-banner-right.png") right 0 top calc(50% + 20px) / 32px auto no-repeat;
+    url("hextech-ui-banner-top.png") center top / 216px auto no-repeat,
+    url("hextech-ui-banner-bot.png") center bottom / 138px auto no-repeat,
+    url("hextech-ui-banner-left.png") left 0 top calc(50% + 13.5px) / 32.4px auto no-repeat,
+    url("hextech-ui-banner-right.png") right 0 top calc(50% + 13.5px) / 32.4px auto no-repeat;
   filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.55));
 }
 
@@ -3837,19 +3840,25 @@ html[data-decor] .wheel-wrap canvas {
 
 /* Hextech (3) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek. */
 @media (max-width: 700px) {
-  html[data-frame="3"] .title-plate { padding: 38px 58px 27px; border-image-width: 54px 86.4px; }
-  html[data-frame="3"] .title-plate::before { background-size: 83px auto, 47px auto; }
-  html[data-frame="3"] .step-label { padding: 7px 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 15px 41.4px; }
-  html[data-frame="3"] .step-label::before { background-size: 21px auto, 21px auto; }
-  html[data-frame="3"] .history { padding: 30px 22px; border-image-width: 88.2px 73.5px 79.8px; }
-  html[data-frame="3"] .result { padding: 28px 18px; border-image-width: 88.2px 73.5px 79.8px; }
-  html[data-frame="3"] :is(.result, .history)::before { background-size: 67px auto, 67px auto; }
+  html[data-frame="3"] .title-plate { padding: 48px 60px 32px; border-image-width: 60px 104.8px 60px 106px; }
+  html[data-frame="3"] .title-plate::before { background-size: 109.2px auto, 86.4px auto; }
+  html[data-frame="3"] .step-label { padding: 7px 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 14.4px 41.4px; }
+  html[data-frame="3"] .step-label::before { background-size: 20px auto, 20px auto; }
+  html[data-frame="3"] .history { padding: 30px 22px; border-image-width: 75.6px 73.5px 73.5px; }
+  html[data-frame="3"] .result { padding: 28px 18px; border-image-width: 75.6px 73.5px 73.5px; }
+  html[data-frame="3"] :is(.result, .history)::before { background-size: 42px auto, 42px auto; }
 }
 
 @media (max-width: 600px) {
+  /* Mobilon a tábla nem nyúlik meg (a kristálycsokrok torzulnának): pontosan a kép arányában
+     marad, a cím két sorba kerül, az alcím pedig a tábla alá. */
+  html[data-frame="3"] .title-plate { box-sizing: border-box; height: 148.6px; margin-bottom: 50px; padding: 53px 54px 0; border-image-width: 69px 120.5px 69px 121.9px; }
+  html[data-frame="3"] .title-plate::before { background-size: 125.6px auto, 99.4px auto; }
+  html[data-frame="3"] .site-header h1 { font-size: 1.3rem; line-height: 1.25; }
+  html[data-frame="3"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px; font-size: 0.88rem; }
   html[data-frame="3"] .champ-banner { margin: 40px auto 16px; padding: 0 24px; }
   html[data-frame="3"] .banner-content::before,
-  html[data-frame="3"] .banner-content::after { inset: -32px -13px -12px; }
-  html[data-frame="3"] .banner-content::after { border-image-width: 54.6px 37.8px 23.1px; }
-  html[data-frame="3"] .banner-content::before { background-size: 155px auto, 105px auto, 22px auto, 22px auto; background-position: center top, center bottom, left 0 top calc(50% + 14px), right 0 top calc(50% + 14px); }
+  html[data-frame="3"] .banner-content::after { inset: -36px -18px -17px; }
+  html[data-frame="3"] .banner-content::after { border-image-width: 49.6px 24.4px 26.9px; }
+  html[data-frame="3"] .banner-content::before { background-size: 151px auto, 97px auto, 22.7px auto, 22.7px auto; background-position: center top, center bottom, left 0 top calc(50% + 9.5px), right 0 top calc(50% + 9.5px); }
 }
