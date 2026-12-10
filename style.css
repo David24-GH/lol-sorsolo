@@ -4815,8 +4815,8 @@ html[data-frame="9"] :is(.result, .history)::before {
 
 html[data-frame="9"] :is(.result, .history)::after { content: none; }
 
-html[data-frame="9"] .history { padding: 54px 36px 34px; }
-html[data-frame="9"] .result { padding: 52px 34px 32px; }
+html[data-frame="9"] .history { padding: 64px 36px 52px; }     /* a sarokfélholdak hegye fölött-alatt marad a tartalom */
+html[data-frame="9"] .result { padding: 62px 34px 50px; }
 html[data-frame="9"] .result-placeholder { padding: 34px 20px; }
 html[data-frame="9"] .build-card { border-top: 0; }
 html[data-frame="9"] .history-entry { border-radius: 8px; }
@@ -5015,8 +5015,8 @@ html[data-frame="9"] .wheel-wrap .pointer {
 @media (max-width: 700px) {
   html[data-frame="9"] .step-label { min-width: 170px; height: 37px; padding: 3px 58px 0; line-height: 34px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 18px 52px; }
   html[data-frame="9"] :is(.result, .history) { min-height: 118px; border-image-width: 52.5px 54.6px 39.9px; }
-  html[data-frame="9"] .history { padding: 46px 30px 30px; }
-  html[data-frame="9"] .result { padding: 44px 28px 28px; }
+  html[data-frame="9"] .history { padding: 54px 30px 44px; }
+  html[data-frame="9"] .result { padding: 52px 28px 42px; }
   html[data-frame="9"] :is(.result, .history)::before { background-size: 147px auto, 23.5px auto, 21.8px auto, 21.8px auto; }
 }
 
