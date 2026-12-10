@@ -4434,15 +4434,15 @@ html[data-frame="7"] .banner-content::after {
 
 html[data-frame="7"] .banner-content::after {
   border: 0 solid transparent;
-  border-image: url("arnyszigetek-ui-banner.png") 175 190 100 / 105px 114px 60px stretch round;
+  border-image: url("arnyszigetek-ui-banner.png") 175 215 100 / 105px 129px 60px stretch round;
   filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.22)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
 html[data-frame="7"] .banner-content::before {
   z-index: 1;
   background:
-    url("arnyszigetek-ui-banner-top.png") center top / 204px auto no-repeat,
-    url("arnyszigetek-ui-banner-bot.png") center bottom / 102px auto no-repeat;
+    url("arnyszigetek-ui-banner-top.png") center top / 216px auto no-repeat,
+    url("arnyszigetek-ui-banner-bot.png") center bottom / 126px auto no-repeat;
   filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.4));
 }
 
@@ -4584,6 +4584,6 @@ html[data-frame="7"] .wheel-wrap .pointer {
   html[data-frame="7"] .champ-banner { margin: 58px auto 16px; padding: 0 32px; }
   html[data-frame="7"] .banner-content::before,
   html[data-frame="7"] .banner-content::after { inset: -52.1px -29.8px -26.9px; }
-  html[data-frame="7"] .banner-content::after { border-image-width: 73.5px 79.8px 42px; }
-  html[data-frame="7"] .banner-content::before { background-size: 142.8px auto, 71.4px auto; }
+  html[data-frame="7"] .banner-content::after { border-image-width: 73.5px 90.3px 42px; }
+  html[data-frame="7"] .banner-content::before { background-size: 151.2px auto, 88.2px auto; }
 }
