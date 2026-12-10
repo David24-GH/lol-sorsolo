@@ -4790,7 +4790,7 @@ html[data-frame="9"] :is(.result, .history) {
   min-height: 140px; /* különben az oldalsó kő rácsúszna a sarokfélholdakra */
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("lunari-ui-panel.png") 125 130 95 fill / 62.5px 65px 47.5px stretch;
+  border-image: url("lunari-ui-panel.png") 136 130 110 fill / 68px 65px 55px stretch;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.14)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -5014,7 +5014,7 @@ html[data-frame="9"] .wheel-wrap .pointer {
    A címtábla magától méreteződik (--tw). */
 @media (max-width: 700px) {
   html[data-frame="9"] .step-label { min-width: 170px; height: 37px; padding: 3px 58px 0; line-height: 34px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 18px 52px; }
-  html[data-frame="9"] :is(.result, .history) { min-height: 118px; border-image-width: 52.5px 54.6px 39.9px; }
+  html[data-frame="9"] :is(.result, .history) { min-height: 118px; border-image-width: 57.12px 54.6px 46.2px; }
   html[data-frame="9"] .history { padding: 54px 30px 44px; }
   html[data-frame="9"] .result { padding: 52px 28px 42px; }
   html[data-frame="9"] :is(.result, .history)::before { background-size: 147px auto, 23.5px auto, 21.8px auto, 21.8px auto; }
