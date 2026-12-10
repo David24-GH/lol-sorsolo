@@ -2634,6 +2634,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="5"] .site-header,
   html[data-frame="6"] .site-header,
   html[data-frame="7"] .site-header,
+  html[data-frame="8"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2641,6 +2642,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="5"] .frame-picker,
   html[data-frame="6"] .frame-picker,
   html[data-frame="7"] .frame-picker,
+  html[data-frame="8"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -4460,6 +4462,213 @@ html[data-frame="7"] .wheel-wrap .pointer {
 }
 
 
+/* ---------- Shurima téma (8): napsárga arany, homokkő, sólyomszárnyak, smaragdok ---------- */
+/* A képkeretek (shurima-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön
+   rajzolt képek, 9 szeletes border-image-ként; a középső díszeket (smaragdcsúcsok, napkorong)
+   külön réteg teszi rá, a két végük a sima csíkba úsztatva. A téma a közös 6–21-es
+   (html[data-decor]) szabályok után áll, és felülírja azokat, amelyek a képkeretekkel
+   ütköznének (keret, háttér, árnyék, sarokdíszek). */
+
+/* Címtábla: homokkő tábla aranyszegéllyel, a két végén smaragdtollú sólyom, fent-lent
+   smaragdcsúcs. Függőlegesen nem nyúlik (a sólymok a teljes magasságot kitöltik), ezért a
+   magasság a kép aránya; vízszintesen a sima rúd nyújtható. Az alcím a tábla alá kerül. */
+html[data-frame="8"] .title-plate {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  height: 170.3px;                          /* a kép magassága × 0,65 (262 px) */
+  margin: 0 auto 36px;
+  padding: 56px 118px 48px;                 /* a sólyomfejek a belsőbe nyúlnak */
+  border-style: solid;
+  border-width: 0;
+  border-image: url("shurima-ui-title.png") 130 180 128 fill / 84.5px 117px 83.2px stretch;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.22)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="8"] .title-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    url("shurima-ui-title-top.png") center top / 104px auto no-repeat,
+    url("shurima-ui-title-bot.png") center bottom / 124.8px auto no-repeat;
+  pointer-events: none;
+}
+
+html[data-frame="8"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  line-height: 1.15;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.45), 0 2px 4px #000;
+}
+
+html[data-frame="8"] .site-header h1::before,
+html[data-frame="8"] .site-header h1::after { content: none; }
+
+html[data-frame="8"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; }
+
+/* Címkék: vékony homokkő tábla aranyszegéllyel, a két végén napkorong-medalion
+   szárnyvégekkel. A medalionok a sarokszeletben vannak, és függőlegesen sem nyúlnak. */
+html[data-frame="8"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 200px;
+  height: 38.4px;                           /* a kép magassága × 0,6 (64 px) */
+  padding: 0 78px;
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("shurima-ui-label.png") 31 150 fill / 18.6px 90px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 38px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="8"] .step-label::before { content: none; }
+
+/* Lane gombok: homokkő keret aranyperemmel, fent smaragd (egyben méretezve);
+   a kiválasztottnak csak a belseje izzik smaragdzölden, a belső peremet követve. */
+html[data-frame="8"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 17px 12px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("shurima-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="8"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.55)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="8"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="8"] .lane-btn img { width: 50%; }
+
+html[data-frame="8"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("shurima-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="8"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): homokkő keret aranyperemmel, a felső sarkokon
+   smaragdos obeliszk, fent középen sugaras félnap, lent smaragd (shurima-ui-panel.png
+   + -top/-bot). */
+html[data-frame="8"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 120px; /* legalább a keret felső + alsó szelete, különben összenyomódna */
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("shurima-ui-panel.png") 152 100 72 fill / 76px 50px 36px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--gold-rgb), 0.12)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="8"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("shurima-ui-panel-top.png") center top / 170px auto no-repeat,
+    url("shurima-ui-panel-bot.png") center bottom / 36px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="8"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="8"] .history { padding: 64px 40px 30px; }
+html[data-frame="8"] .result { padding: 62px 38px 28px; }
+html[data-frame="8"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="8"] .build-card { border-top: 0; }
+html[data-frame="8"] .history-entry { border-radius: 8px; }
+
+/* Champion banner: vékony, egyenes aranykeret, a két oldala közepén smaragdtollú sólyom;
+   belül átlátszó, így a splash kép látszik (shurima-ui-banner.png). A sólymok külön
+   rétegen (::before) ülnek, függőlegesen középen, így a banner magassága szabadon változhat. */
+html[data-frame="8"] .champ-banner { margin: 18px auto 22px; padding: 0 70px; }
+
+html[data-frame="8"] .banner-content {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  padding-inline: 40px;                     /* a sólyomfej ne takarja a portrét és a gombot */
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.08), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="8"] .banner-content::before,
+html[data-frame="8"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -5.4px -8.4px -6px;
+  pointer-events: none;
+}
+
+html[data-frame="8"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("shurima-ui-banner.png") 12 24 20 / 7.2px 14.4px 12px stretch;
+  filter: drop-shadow(0 0 8px rgba(var(--gold-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="8"] .banner-content::before {
+  z-index: 1;
+  inset: -5.4px -62.4px -6px;
+  background:
+    url("shurima-ui-banner-left.png") left center / 96px auto no-repeat,
+    url("shurima-ui-banner-right.png") right center / 96px auto no-repeat;
+  filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.3)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* Kerékmutató: szárnyas napkorong smaragd szárral, éles aranyheggyel
+   (shurima-ui-pointer.png) a háromszög helyett. */
+html[data-frame="8"] .wheel-wrap .pointer {
+  --pw: clamp(28px, 12cqw, 52px);
+  top: calc(var(--pw) * -1.3);
+  width: var(--pw);
+  height: calc(var(--pw) * 2.162);          /* a kép aránya: 111 × 240 */
+  border: 0;
+  background: url("shurima-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
+
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
 @media (max-width: 860px) {
@@ -4586,4 +4795,30 @@ html[data-frame="7"] .wheel-wrap .pointer {
   html[data-frame="7"] .banner-content::after { inset: -52.1px -29.8px -26.9px; }
   html[data-frame="7"] .banner-content::after { border-image-width: 73.5px 90.3px 42px; }
   html[data-frame="7"] .banner-content::before { background-size: 151.2px auto, 88.2px auto; }
+}
+
+/* Shurima (8) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek. */
+@media (max-width: 700px) {
+  html[data-frame="8"] .step-label { min-width: 170px; height: 32px; padding: 0 64px; line-height: 32px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 15.5px 75px; }
+  html[data-frame="8"] :is(.result, .history) { min-height: 100px; border-image-width: 63.84px 42px 30.24px; }
+  html[data-frame="8"] .history { padding: 54px 32px 26px; }
+  html[data-frame="8"] .result { padding: 52px 30px 24px; }
+  html[data-frame="8"] :is(.result, .history)::before { background-size: 142.8px auto, 30.24px auto; }
+}
+
+@media (max-width: 600px) {
+  /* Mobilon a tábla kisebb (a sólymok nem nyúlnak meg), a cím két sorba kerül. */
+  html[data-frame="8"] .title-plate { height: 131px; margin-bottom: 44px; padding: 43px 86px 37px; border-image-width: 65px 90px 64px; }
+  html[data-frame="8"] .title-plate::before { background-size: 80px auto, 96px auto; }
+  html[data-frame="8"] .site-header h1 { font-size: 1.02rem; }
+  html[data-frame="8"] .subtitle { margin-top: 6px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a medalionok torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="8"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="8"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  html[data-frame="8"] .champ-banner { margin: 16px auto 16px; padding: 0 40px; }
+  html[data-frame="8"] .banner-content { padding: 16px 26px; }
+  html[data-frame="8"] .banner-content::before,
+  html[data-frame="8"] .banner-content::after { inset: -3.24px -5.04px -3.6px; }
+  html[data-frame="8"] .banner-content::after { border-image-width: 4.32px 8.64px 7.2px; }
+  html[data-frame="8"] .banner-content::before { inset: -3.24px -37.44px -3.6px; background-size: 57.6px auto, 57.6px auto; }
 }
