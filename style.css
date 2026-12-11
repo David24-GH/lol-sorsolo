@@ -5908,24 +5908,22 @@ html[data-frame="15"] .site-header h1::after { content: none; }
 
 html[data-frame="15"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; }
 
-/* Címkék: kőlap, fent és lent apró izzó rúnasor, a két hegyes végén rúnakör. A kép két
-   végdíszből és köztük egy 195 px-es rúnasor-mintából áll (runa-ui-label.png; fent és lent
-   más-más véletlen sorrendű, külön erre a keskeny sávra rajzolt lapos, széles rúnákkal, kevés
-   fénnyel, hogy kicsinyítve is élesek maradjanak); a minta
-   vízszintesen ismétlődik (round), így szélesebb címkén sem nyúlnak szét a rúnák. */
+/* Címkék: vékony sötét sáv egyenes cián szegéllyel, a két hegyes végén egy-egy rúnás kőtömb
+   lebegő szilánkokkal (runa-ui-label.png, 720×98; a végkövekre a panel 20 saját rúnájából
+   rajzoltam jelet). A két 80 px-es végdarab marad, a sima középső sáv vízszintesen nyúlik. */
 html[data-frame="15"] .step-label {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 200px;
-  height: 46px;                             /* a kép magassága × 0,52 (89 px) */
-  padding: 0 52px;
+  height: 50px;                             /* a kép magassága × 0,51 (98 px) */
+  padding: 0 44px;
   border-style: solid;
   border-width: 0;
   border-radius: 0;
-  border-image: url("runa-ui-label.png") 1 92 1 92 fill / 0.52px 47.84px 0.52px 47.84px round stretch;
+  border-image: url("runa-ui-label.png") 0 80 0 80 fill / 0 40.8px 0 40.8px stretch;
   background: none;
   clip-path: none;
-  line-height: 46px;
+  line-height: 50px;
   text-shadow: 0 1px 2px #000;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
@@ -6375,7 +6373,7 @@ html[data-frame="15"] .wheel-wrap .pointer {
 /* Rúna (15) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek.
    A címtábla magától méreteződik (--tw). */
 @media (max-width: 700px) {
-  html[data-frame="15"] .step-label { min-width: 190px; height: 42px; padding: 0 46px; line-height: 42px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0.47px 43.24px; }
+  html[data-frame="15"] .step-label { min-width: 190px; height: 44px; padding: 0 40px; line-height: 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0 35.9px; }
   html[data-frame="15"] :is(.result, .history) { min-height: 160px; border-image-width: 72px 45px 86.4px 43.2px; }
   html[data-frame="15"] :is(.result, .history)::before { background-size: 102.24px auto, 102.24px auto; }
   html[data-frame="15"] :is(.result, .history)::after {
