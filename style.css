@@ -5929,6 +5929,9 @@ html[data-frame="15"] .step-label {
 }
 
 html[data-frame="15"] .step-label::before { content: none; }
+/* Mindhárom címke más rúnapárt kap a végkövein (a kép többi része azonos). */
+html[data-frame="15"] .champ-search .step-label { border-image-source: url("runa-ui-label-2.png"); }
+html[data-frame="15"] .filters .step-label { border-image-source: url("runa-ui-label-3.png"); }
 
 /* Lane gombok: faragott kőkeret, fent és lent rúnakör, oldalt rúnák (egyben méretezve); a
    kiválasztottnak a belseje ciánkéken izzik. */
