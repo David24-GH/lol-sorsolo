@@ -5258,7 +5258,7 @@ html[data-frame="11"] .banner-content::before {
    (freljord-ui-pointer.png) a háromszög helyett. */
 html[data-frame="11"] .wheel-wrap .pointer {
   --pw: clamp(20px, 8cqw, 36px);
-  top: calc(var(--pw) * -1.6);
+  top: calc(var(--pw) * -1.85);
   width: var(--pw);
   height: calc(var(--pw) * 3.2);            /* a kép aránya: 75 × 240 */
   border: 0;
