@@ -6649,7 +6649,8 @@ html[data-frame="18"] .build-card { border-top: 0; }
 html[data-frame="18"] .history-entry { border-radius: 4px; }
 
 /* Champion banner: vékony, csavart indakeret kunkorodó sarkokkal (kerekerdo-ui-banner.png, a
-   sarkokból, egy indás szakaszból és egy oldalszakaszból összerakva, így minden oldal ismétlődik).
+   sarkokból, egy indás szakaszból és egy oldalszakaszból összerakva, így minden oldal ismétlődik; a
+   szakasz egy darab és a tükörképe, a jobb sarok a bal tükörképe, így az inda sehol nem szakad meg).
    Fent középen nagy világító gomba levelekkel, lent cián fénygömb (-top, -bot), az alsó sarkokban
    kis gombák. A belseje átlátszó, így a splash kép látszik; a gombák belógnak a kép alsó
    sarkaiba, ezért a tartalom oldalt beljebb kezdődik. */
@@ -6673,7 +6674,7 @@ html[data-frame="18"] .banner-content::after {
 
 html[data-frame="18"] .banner-content::after {
   border: 0 solid transparent;
-  border-image: url("kerekerdo-ui-banner.png") 160 185 162 / 112px 129.5px 113.4px round;
+  border-image: url("kerekerdo-ui-banner.png") 160 190 162 / 112px 133px 113.4px round;
   filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.16)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
@@ -7094,6 +7095,6 @@ html[data-frame="18"] .wheel-wrap .pointer {
   html[data-frame="18"] .banner-content { padding: 14px 34px; }
   html[data-frame="18"] .banner-content::before,
   html[data-frame="18"] .banner-content::after { inset: -28.8px -18.9px -23.85px; }
-  html[data-frame="18"] .banner-content::after { border-image-width: 72px 83.25px 72.9px; }
+  html[data-frame="18"] .banner-content::after { border-image-width: 72px 85.5px 72.9px; }
   html[data-frame="18"] .banner-content::before { background-size: 157.5px auto, 148.5px auto; }
 }
