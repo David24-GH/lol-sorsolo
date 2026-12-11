@@ -7218,15 +7218,16 @@ html[data-frame="21"] .lane-buttons .lane-btn[aria-pressed="true"] {
 }
 
 /* Panelek (build kártya, előzmények): a felső sarkokon gótikus arany tornyok, a felső gerendán
-   üvegablakszerű kristálybetétek, az oldalakon kristálysáv (orokkevalo-ui-panel.png); fent középen
-   nyolcágú csillag (-top), lent kis kristály (-bot). Az oldalak sima sora függőlegesen, a gerenda
-   középső szakasza vízszintesen nyúlik. */
+   üvegablakszerű kristálybetétek, az oldalakon aranyrácsos kristálybetét kis rombusz-díszekkel
+   (orokkevalo-ui-panel.png); fent középen nyolcágú csillag (-top), lent kis kristály (-bot). Az
+   oldalak egy szakaszból és a tükörképéből álló csempét ismételnek (round), így hosszú panelen több
+   rombusz jelenik meg, a minta nem szakad meg; a gerenda középső szakasza vízszintesen nyúlik. */
 html[data-frame="21"] :is(.result, .history) {
   isolation: isolate;
   min-height: 160px;
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("orokkevalo-ui-panel.png") 180 160 65 fill / 81px 72px 29.25px stretch;
+  border-image: url("orokkevalo-ui-panel.png") 180 160 65 fill / 81px 72px 29.25px stretch round;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.14)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
