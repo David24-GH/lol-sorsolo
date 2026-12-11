@@ -5974,15 +5974,16 @@ html[data-frame="15"] .lane-buttons .lane-btn[aria-pressed="true"] {
 }
 
 /* Panelek (build kártya, előzmények): repedezett kőkeret izzó cián repedésekkel
-   (runa-ui-panel.png), fent és lent középen kőcsúcs (-top, -bot), a két oldal közepén rúnás
-   kőtábla (-left, -right). A táblák mindig az oldal nyújtott szakaszának közepén ülnek (az
-   alsó sarokszelet magasabb, ezért 9 px-szel a panel közepe fölött). */
+   (runa-ui-panel.png), fent és lent középen kőcsúcs (-top, -bot). A két oldalon a panel teljes
+   hosszában rúnás kőtábla fut: a hegyes vége a sarokszeletekben van, a belső csatornája nyúlik,
+   és rajta egy-egy függőleges rúnasáv ismétlődik (-runes-left, -runes-right: 20 különböző jel,
+   két eltérő, véletlen sorrendben). */
 html[data-frame="15"] :is(.result, .history) {
   isolation: isolate;
-  min-height: 198px;                        /* a teljes kép magassága × 0,42: a táblák nem érnek a sarkokba */
+  min-height: 186px;                        /* a két sarokszelet együtt */
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("runa-ui-panel.png") 121 125 164 120 fill / 50.82px 52.5px 68.88px 50.4px stretch;
+  border-image: url("runa-ui-panel.png") 200 125 240 120 fill / 84px 52.5px 100.8px 50.4px stretch;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.14)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -5997,15 +5998,30 @@ html[data-frame="15"] :is(.result, .history)::before {
   transform: none;
   background:
     url("runa-ui-panel-top.png") center top / 119.28px auto no-repeat,
-    url("runa-ui-panel-bot.png") center bottom / 119.28px auto no-repeat,
-    url("runa-ui-panel-left.png") left 0 top calc(50% - 9px) / 33.6px auto no-repeat,
-    url("runa-ui-panel-right.png") right 0 top calc(50% - 9px) / 33.6px auto no-repeat;
+    url("runa-ui-panel-bot.png") center bottom / 119.28px auto no-repeat;
   -webkit-mask: none;
   mask: none;
   filter: none;
 }
 
-html[data-frame="15"] :is(.result, .history)::after { content: none; }
+/* A rúnasávok a táblák csatornájában, a hegyes végek között (a képen y 162…259, × 0,42). A sáv
+   torzítás nélkül ismétlődik, a két végén elhalványul, így a félbevágott jel sem látszik élesen;
+   a jobb oldali sáv eltolva indul, hogy a két oldal ne egyezzen. */
+html[data-frame="15"] :is(.result, .history)::after {
+  content: '';
+  inset: 68.04px 0 88.62px;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("runa-ui-panel-runes-left.png") left 8.4px top / 15.96px auto no-repeat repeat,
+    url("runa-ui-panel-runes-right.png") right 8.4px top -40px / 15.96px auto no-repeat repeat;
+  -webkit-mask: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  mask: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  filter: none;
+}
 
 html[data-frame="15"] .history { padding: 40px 40px 44px; }
 html[data-frame="15"] .result { padding: 38px 38px 42px; }
@@ -6358,10 +6374,12 @@ html[data-frame="15"] .wheel-wrap .pointer {
    A címtábla magától méreteződik (--tw). */
 @media (max-width: 700px) {
   html[data-frame="15"] .step-label { min-width: 190px; height: 42px; padding: 0 46px; line-height: 42px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0.47px 43.24px; }
-  html[data-frame="15"] :is(.result, .history) { min-height: 170px; border-image-width: 43.56px 45px 59.04px 43.2px; }
-  html[data-frame="15"] :is(.result, .history)::before {
-    background-size: 102.24px auto, 102.24px auto, 28.8px auto, 28.8px auto;
-    background-position: center top, center bottom, left 0 top calc(50% - 7.74px), right 0 top calc(50% - 7.74px);
+  html[data-frame="15"] :is(.result, .history) { min-height: 160px; border-image-width: 72px 45px 86.4px 43.2px; }
+  html[data-frame="15"] :is(.result, .history)::before { background-size: 102.24px auto, 102.24px auto; }
+  html[data-frame="15"] :is(.result, .history)::after {
+    inset: 58.32px 0 75.96px;
+    background-size: 13.68px auto, 13.68px auto;
+    background-position: left 7.2px top, right 7.2px top -34px;
   }
   html[data-frame="15"] .history { padding: 34px 32px 38px; }
   html[data-frame="15"] .result { padding: 32px 30px 36px; }
