@@ -2645,6 +2645,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="16"] .site-header,
   html[data-frame="17"] .site-header,
   html[data-frame="18"] .site-header,
+  html[data-frame="19"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2663,6 +2664,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="16"] .frame-picker,
   html[data-frame="17"] .frame-picker,
   html[data-frame="18"] .frame-picker,
+  html[data-frame="19"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -6699,6 +6701,204 @@ html[data-frame="18"] .wheel-wrap .pointer {
     drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
+/* ---------- Az Üresség téma (19): sötét ibolya kitinpáncél, karmok, csápok, bíbor üresség-fény ---------- */
+/* A képkeretek (uresseg-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt
+   képek. A címtábla egyben háttérkép (a bal fele tükrözve, így szimmetrikus); a címke két csápos
+   végdarabból és egy sima sínből áll; a panel sima kitinrúdja nyúlik, a szem és a tüske külön
+   kivágás; a banner csápos sávjai egy szakaszból és a tükörképéből állnak, így ismétlődve sem
+   szakadnak meg. */
+
+/* Címtábla: kitinpáncél tábla, a két végén nagy, ívelt karmokkal, fent középen izzó bíbor szemmel,
+   lent tüskével. Egyben méreteződik: a szélességet a --tw adja, a magasság, a belső tér és a
+   betűméret ennek a szorzata (800 × 321). A karmok közti rések átlátszók. */
+html[data-frame="19"] .title-plate {
+  --tw: min(760px, calc(100vw - 32px));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 0.401);
+  margin: 0 auto 34px;
+  padding: calc(var(--tw) * 0.15) calc(var(--tw) * 0.17) calc(var(--tw) * 0.115);
+  border: 0;
+  border-radius: 0;
+  background: url("uresseg-ui-title.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.2)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="19"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--tw) * 0.04);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.45), 0 2px 4px #000;
+}
+
+html[data-frame="19"] .site-header h1::before,
+html[data-frame="19"] .site-header h1::after { content: none; }
+
+html[data-frame="19"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; }
+
+/* Címkék: vékony kitinsín, a két végén kunkorodó, izzó bíbor csápokkal (uresseg-ui-label.png,
+   720 × 91). A két 165 px-es végdarab marad, a sima sín nyúlik. */
+html[data-frame="19"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 200px;
+  height: 46px;                             /* a kép magassága × 0,506 (91 px) */
+  padding: 0 84px;                          /* a csápos vég karma a sínen x = 165-ig tart (× 0,506) */
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("uresseg-ui-label.png") 0 165 0 165 fill / 0 83.4px 0 83.4px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 46px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="19"] .step-label::before { content: none; }
+
+/* Lane gombok: páncélkeret ezüstös karmokkal a sarkokon, az oldalak közepén izzó bíbor nyílásokkal
+   (egyben méretezve); a kiválasztottnak a belseje bíborban izzik. */
+html[data-frame="19"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 10px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("uresseg-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="19"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.5)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="19"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="19"] .lane-btn img { width: 50%; }
+
+html[data-frame="19"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("uresseg-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="19"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): kitinkeret nagy, ívelt karmokkal a sarkokon és bíbor
+   repedésekkel (uresseg-ui-panel.png), fent középen izzó bíbor szem, lent tüske (-top, -bot). A
+   sima kitinrúd nyúlik, a díszek külön rétegen vannak, így hosszú panelen sem torzulnak. */
+html[data-frame="19"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 170px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("uresseg-ui-panel.png") 150 120 163 120 fill / 67.5px 54px 73.35px 54px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.12)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="19"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("uresseg-ui-panel-top.png") center top / 108px auto no-repeat,
+    url("uresseg-ui-panel-bot.png") center bottom / 108px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="19"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="19"] .history { padding: 34px 36px 36px; }
+html[data-frame="19"] .result { padding: 34px 34px 36px; }
+html[data-frame="19"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="19"] .build-card { border-top: 0; }
+html[data-frame="19"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: csavart kitincsápokból font keret izzó, kifelé hajló végekkel a sarkokon, fent
+   és lent középen bíbor gyűrűs fekete gömbbel (-top, -bot). A csápos sávok és az oldalak egy
+   szakaszból és a tükörképéből állnak (uresseg-ui-banner.png), a jobb sarok a bal tükörképe, így
+   ismétlődve (round) sem csúsznak el. A belseje átlátszó, így a splash kép látszik. */
+html[data-frame="19"] .champ-banner { margin: 58px auto 58px; padding: 0 44px; }
+
+html[data-frame="19"] .banner-content {
+  overflow: visible;
+  padding: 22px 56px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+html[data-frame="19"] .banner-content::before,
+html[data-frame="19"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -42px -37.1px -45.5px;             /* a nyílás széle a képen × 0,7 */
+  pointer-events: none;
+}
+
+html[data-frame="19"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("uresseg-ui-banner.png") 190 185 136 / 133px 129.5px 95.2px round;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.18)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="19"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("uresseg-ui-banner-top.png") center top / 210px auto no-repeat,
+    url("uresseg-ui-banner-bot.png") center bottom / 168px auto no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Kerékmutató: páncélos nyílhegy ezüstös szarvakkal és izzó bíbor szemmel (uresseg-ui-pointer.png)
+   a háromszög helyett. */
+html[data-frame="19"] .wheel-wrap .pointer {
+  --pw: clamp(24px, 10cqw, 46px);
+  top: calc(var(--pw) * -1.25);
+  width: var(--pw);
+  height: calc(var(--pw) * 2.264);          /* a kép aránya: 106 × 240 */
+  border: 0;
+  background: url("uresseg-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
@@ -7097,4 +7297,29 @@ html[data-frame="18"] .wheel-wrap .pointer {
   html[data-frame="18"] .banner-content::after { inset: -28.8px -18.9px -23.85px; }
   html[data-frame="18"] .banner-content::after { border-image-width: 72px 85.5px 72.9px; }
   html[data-frame="18"] .banner-content::before { background-size: 157.5px auto, 148.5px auto; }
+}
+
+/* Az Üresség (19) képkeretei keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek.
+   A címtábla magától méreteződik (--tw). */
+@media (max-width: 700px) {
+  html[data-frame="19"] .step-label { min-width: 180px; height: 40px; padding: 0 72px; line-height: 40px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0 72.5px; }
+  html[data-frame="19"] :is(.result, .history) { min-height: 155px; border-image-width: 60px 48px 65.2px 48px; }
+  html[data-frame="19"] :is(.result, .history)::before { background-size: 96px auto, 96px auto; }
+  html[data-frame="19"] .history { padding: 30px 30px 32px; }
+  html[data-frame="19"] .result { padding: 30px 28px 32px; }
+}
+
+@media (max-width: 600px) {
+  html[data-frame="19"] .title-plate { margin-bottom: 40px; }
+  html[data-frame="19"] .subtitle { margin-top: 4px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a végdíszek torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="19"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="19"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  /* A banner itt magasabb (a szöveg több sorba törik): az oldalak csápos szakasza többször ismétlődik. */
+  html[data-frame="19"] .champ-banner { margin: 40px auto 42px; padding: 0 28px; }
+  html[data-frame="19"] .banner-content { padding: 14px 34px; }
+  html[data-frame="19"] .banner-content::before,
+  html[data-frame="19"] .banner-content::after { inset: -27px -23.85px -29.25px; }
+  html[data-frame="19"] .banner-content::after { border-image-width: 85.5px 83.25px 61.2px; }
+  html[data-frame="19"] .banner-content::before { background-size: 135px auto, 108px auto; }
 }
