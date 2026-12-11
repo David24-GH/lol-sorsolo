@@ -6027,6 +6027,8 @@ html[data-frame="15"] :is(.result, .history)::after {
 }
 
 html[data-frame="15"] .history { padding: 40px 40px 44px; }
+/* A három fül (Előzmények, Kedvencek, Ötletek) egy sorban férjen el a táblák között. */
+html[data-frame="15"] .history .tab { padding: 4px 6px; }
 html[data-frame="15"] .result { padding: 38px 38px 42px; }
 html[data-frame="15"] .result-placeholder { padding: 34px 20px; }
 html[data-frame="15"] .build-card { border-top: 0; }
