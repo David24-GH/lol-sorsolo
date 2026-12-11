@@ -5464,7 +5464,7 @@ html[data-frame="12"] .banner-content::before {
    háromszög helyett. */
 html[data-frame="12"] .wheel-wrap .pointer {
   --pw: clamp(24px, 10cqw, 44px);
-  top: calc(var(--pw) * -1.5);
+  top: calc(var(--pw) * -1.4);
   width: var(--pw);
   height: calc(var(--pw) * 2.222);          /* a kép aránya: 108 × 240 */
   border: 0;
