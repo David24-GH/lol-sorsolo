@@ -2646,6 +2646,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="17"] .site-header,
   html[data-frame="18"] .site-header,
   html[data-frame="19"] .site-header,
+  html[data-frame="20"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2665,6 +2666,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="17"] .frame-picker,
   html[data-frame="18"] .frame-picker,
   html[data-frame="19"] .frame-picker,
+  html[data-frame="20"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -6899,6 +6901,208 @@ html[data-frame="19"] .wheel-wrap .pointer {
     drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
+/* ---------- Vérhold téma (20): vörös lakk és arany, torii kapuk, vérhold, lampionok, bojtok ---------- */
+/* A képkeretek (verhold-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt
+   képek. A torii gerenda végig enyhén ível, ezért a panelen és a banneren nem egy oszlopot, hanem a
+   gerenda teljes középső szakaszát nyújtjuk (stretch): az ív sima marad, csak hosszabb lesz. A
+   vérhold a felhőcsigákkal külön kivágás (-top), alatta a gerendát egy sima oszlop tölti ki; a
+   banner lampionjai is külön kivágások, így az oszlopok nyúlhatnak mellettük. */
+
+/* Címtábla: torii kapu felfelé ívelő tetőgerendával, fent vérhold két arany szarv között, oldalt
+   fekete gyöngy és vörös bojt, lent arany virágdísz. Egyben méreteződik (800 × 353): a szélességet
+   a --tw adja, a magasság, a belső tér és a betűméret ennek a szorzata. A gerendák közti rések
+   átlátszók. */
+html[data-frame="20"] .title-plate {
+  --tw: min(760px, calc(100vw - 32px));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 0.441);
+  margin: 0 auto 34px;
+  padding: calc(var(--tw) * 0.2) calc(var(--tw) * 0.135) calc(var(--tw) * 0.08);
+  border: 0;
+  border-radius: 0;
+  background: url("verhold-ui-title.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.18)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="20"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--tw) * 0.04);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(var(--blue-rgb), 0.45), 0 2px 4px #000;
+}
+
+html[data-frame="20"] .site-header h1::before,
+html[data-frame="20"] .site-header h1::after { content: none; }
+
+html[data-frame="20"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; }
+
+/* Címkék: vékony aranyszegélyes sín, a két végén kis torii kapuval (verhold-ui-label.png, 720 × 64).
+   A két 110 px-es vég marad, a sima sín nyúlik. A sötét sín a kép alsó felében fut (27–54. sor),
+   ezért a felirat is lejjebb ül. */
+html[data-frame="20"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 260px;
+  height: 46px;                             /* a kép magassága × 0,719 (64 px) */
+  padding: 12px 82px 0;
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("verhold-ui-label.png") 0 110 0 110 fill / 0 79px 0 79px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 34px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="20"] .step-label::before { content: none; }
+
+/* Lane gombok: vörös lakkeret arany felhőcsigás sarkokkal (egyben méretezve); a kiválasztottnak
+   a belseje karmazsinban izzik. */
+html[data-frame="20"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 10px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("verhold-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="20"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.5)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="20"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="20"] .lane-btn img { width: 50%; }
+
+html[data-frame="20"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("verhold-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="20"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): torii kapu – fent tetőgerenda, oldalt vörös oszlopok izzó
+   lampionnal és bojttal, lent arany felhőcsigás sarkok (verhold-ui-panel.png), fent középen vérhold
+   arany felhőcsigákkal (-top). A felső szelet (295 px) a lampionokat is tartalmazza, alatta az
+   oszlop sima szakasza nyúlik; a gerenda középső szakasza vízszintesen nyúlik. */
+html[data-frame="20"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 175px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("verhold-ui-panel.png") 295 150 68 fill / 132.75px 67.5px 30.6px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.12)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="20"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background: url("verhold-ui-panel-top.png") center top / 142.2px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="20"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="20"] .history { padding: 54px 36px 26px; }
+html[data-frame="20"] .result { padding: 54px 42px 26px; }
+html[data-frame="20"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="20"] .build-card { border-top: 0; }
+html[data-frame="20"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: nagy torii kapu – felfelé ívelő tetőgerenda, vörös oszlopok arany sávokkal és
+   talppal (verhold-ui-banner.png), fent középen vérhold felhőcsigákkal (-top), az oszlopokon kívül
+   izzó lampionok bojtokkal (-lantern-l, -lantern-r). A gerenda középső szakasza vízszintesen, az
+   oszlopok sima szakasza függőlegesen nyúlik. A belseje átlátszó, így a splash kép látszik. */
+html[data-frame="20"] .champ-banner { margin: 66px auto 34px; padding: 0 86px; }
+
+html[data-frame="20"] .banner-content {
+  overflow: visible;
+  padding: 22px 40px;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.1), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+html[data-frame="20"] .banner-content::before,
+html[data-frame="20"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -61.2px -85.8px -15.6px;           /* a nyílás széle a képen × 0,6 */
+  pointer-events: none;
+}
+
+html[data-frame="20"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("verhold-ui-banner.png") 175 180 63 / 105px 108px 37.8px stretch;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.15)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="20"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("verhold-ui-banner-top.png") center top / 271.2px auto no-repeat,
+    url("verhold-ui-banner-lantern-l.png") left 0 top 60px / 60.6px auto no-repeat,
+    url("verhold-ui-banner-lantern-r.png") right 0 top 60px / 60.6px auto no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+}
+
+/* Kerékmutató: arany kunai vörös zsinórral, rubinnal és oldalt vörös szalaggal
+   (verhold-ui-pointer.png) a háromszög helyett. A szalag miatt a penge hegye nem a kép közepén van
+   (74 px-ből a 22.-ben), ezért a nyilat jobbra toljuk, hogy a hegy a kerék közepére mutasson. */
+html[data-frame="20"] .wheel-wrap .pointer {
+  --pw: clamp(20px, 7.5cqw, 34px);
+  top: calc(var(--pw) * -1.9);
+  width: var(--pw);
+  height: calc(var(--pw) * 3.243);          /* a kép aránya: 74 × 240 */
+  border: 0;
+  transform: translateX(calc(-50% + var(--pw) * 0.203));
+  background: url("verhold-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.55))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
@@ -7322,4 +7526,32 @@ html[data-frame="19"] .wheel-wrap .pointer {
   html[data-frame="19"] .banner-content::after { inset: -27px -23.85px -29.25px; }
   html[data-frame="19"] .banner-content::after { border-image-width: 85.5px 83.25px 61.2px; }
   html[data-frame="19"] .banner-content::before { background-size: 135px auto, 108px auto; }
+}
+
+/* A Vérhold (20) képkeretei keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek.
+   A címtábla magától méreteződik (--tw). */
+@media (max-width: 700px) {
+  html[data-frame="20"] .step-label { min-width: 220px; height: 40px; padding: 10px 70px 0; line-height: 31px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0 68.75px; }
+  html[data-frame="20"] :is(.result, .history) { min-height: 155px; border-image-width: 118px 60px 27.2px; }
+  html[data-frame="20"] :is(.result, .history)::before { background-size: 126.4px auto; }
+  html[data-frame="20"] .history { padding: 48px 38px 22px; }
+  html[data-frame="20"] .result { padding: 48px 36px 22px; }
+}
+
+@media (max-width: 600px) {
+  html[data-frame="20"] .title-plate { margin-bottom: 40px; }
+  html[data-frame="20"] .subtitle { margin-top: 4px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a végdíszek torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="20"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="20"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  /* A banner itt kisebb (× 0,32); a padding akkora, mint a keret oldalsó része, így a lampionok sem lógnak ki. */
+  html[data-frame="20"] .champ-banner { margin: 40px auto 28px; padding: 0 50px; }
+  html[data-frame="20"] .banner-content { padding: 14px 22px; }
+  html[data-frame="20"] .banner-content::before,
+  html[data-frame="20"] .banner-content::after { inset: -32.64px -45.76px -8.32px; }
+  html[data-frame="20"] .banner-content::after { border-image-width: 56px 57.6px 20.16px; }
+  html[data-frame="20"] .banner-content::before {
+    background-size: 144.64px auto, 32.32px auto, 32.32px auto;
+    background-position: center top, left 0 top 32px, right 0 top 32px;
+  }
 }
