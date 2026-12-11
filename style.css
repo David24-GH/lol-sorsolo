@@ -2640,6 +2640,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="11"] .site-header,
   html[data-frame="12"] .site-header,
   html[data-frame="13"] .site-header,
+  html[data-frame="14"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2653,6 +2654,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="11"] .frame-picker,
   html[data-frame="12"] .frame-picker,
   html[data-frame="13"] .frame-picker,
+  html[data-frame="14"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -5659,6 +5661,203 @@ html[data-frame="13"] .wheel-wrap .pointer {
     drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
+/* ---------- Bilgewater téma (14): kopott sárgaréz, hajódeszka, kötél, izzó tengerzöld csápok ---------- */
+/* A képkeretek (bilgewater-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön
+   rajzolt képek. A címtábla egyben háttérkép (a csápok a teljes magasságot kitöltik); a
+   címke, a panel és a banner középső szakaszai sima rudak/gerendák, a középdíszek (kristály,
+   horgonyos orom, kapcsok) külön kivágások. A téma a közös 6–21-es (html[data-decor])
+   szabályok után áll, és felülírja az ütközőket. */
+
+/* Címtábla: sárgaréz tábla, a két végét izzó zöld csápok fonják körbe, fent iránytűrózsa.
+   Egyben méreteződik: a szélességet a --tw adja, a magasság, a belső tér és a betűméret
+   ennek a szorzata (a kép aránya 800 × 350). Az alcím a tábla alá kerül. */
+html[data-frame="14"] .title-plate {
+  --tw: min(760px, calc(100vw - 32px));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 0.4375);
+  margin: 0 auto 40px;
+  padding: calc(var(--tw) * 0.164) calc(var(--tw) * 0.2) calc(var(--tw) * 0.1125);
+  border: 0;
+  border-radius: 0;
+  background: url("bilgewater-ui-title.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="14"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--tw) * 0.038);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.5), 0 2px 4px #000;
+}
+
+html[data-frame="14"] .site-header h1::before,
+html[data-frame="14"] .site-header h1::after { content: none; }
+
+html[data-frame="14"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; }
+
+/* Címkék: sárgaréz szegélyű rúd, a két végén kötéltekercs lelógó, rojtos kötélvéggel. A
+   végdíszek a sarokszeletben vannak, és függőlegesen sem nyúlnak; a sötét sáv a kép felső
+   részén van (alatta lóg a kötél), ezért a szöveg is feljebb ül. */
+html[data-frame="14"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 200px;
+  height: 52px;                             /* a kép magassága × 0,45 (117 px) */
+  padding: 0 60px 12px;
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("bilgewater-ui-label.png") 60 140 55 140 fill / 27px 63px 24.75px 63px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 40px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="14"] .step-label::before { content: none; }
+
+/* Lane gombok: szegecselt sárgaréz keret, az oldalak közepén hegyes lemezzel (egyben
+   méretezve); a kiválasztottnak a belseje tengerzölden izzik. */
+html[data-frame="14"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 15px 10px 17px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("bilgewater-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="14"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.5)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="14"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="14"] .lane-btn img { width: 50%; }
+
+html[data-frame="14"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("bilgewater-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="14"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): sárgaréz keret, a négy sarokban izzó zöld csáp
+   (bilgewater-ui-panel.png), fent és lent középen zöld kristály (-top, -bot). A csápok és
+   az oldalsó lemezek a sarokszeletekben vannak, a köztük lévő rudak sima szakaszok. */
+html[data-frame="14"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 184px;                        /* a két sarokszelet együtt */
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("bilgewater-ui-panel.png") 212 225 222 fill / 89.04px 94.5px 93.24px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.14)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="14"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("bilgewater-ui-panel-top.png") center top / 48.72px auto no-repeat,
+    url("bilgewater-ui-panel-bot.png") center bottom / 30.24px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="14"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="14"] .history { padding: 42px 38px 42px; }
+html[data-frame="14"] .result { padding: 40px 36px 40px; }
+html[data-frame="14"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="14"] .build-card { border-top: 0; }
+html[data-frame="14"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: sötét hajódeszka gerendák vasalással, oldalt egy-egy ágyú kötéllel, fent
+   horgonyos orom (-top), lent két vaskapocs (-bot); belül átlátszó, így a splash kép
+   látszik (bilgewater-ui-banner.png). Magasabb bannernél a kötél alatti deszkás oszloprész nyúlik. */
+html[data-frame="14"] .champ-banner { margin: 56px auto 40px; padding: 0 50px; }
+
+html[data-frame="14"] .banner-content {
+  overflow: visible;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="14"] .banner-content::before,
+html[data-frame="14"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -42.9px -43.45px -22px -42.9px;    /* a nyílás széle a képen × 0,55 */
+  pointer-events: none;
+}
+
+html[data-frame="14"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("bilgewater-ui-banner.png") 252 200 48 / 138.6px 110px 26.4px stretch;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.2)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="14"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("bilgewater-ui-banner-top.png") center top / 155.1px auto no-repeat,
+    url("bilgewater-ui-banner-bot.png") center bottom / 96.8px auto no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Kerékmutató: sárgaréz tüske, köré tekeredő izzó zöld csáppal (bilgewater-ui-pointer.png)
+   a háromszög helyett. */
+html[data-frame="14"] .wheel-wrap .pointer {
+  --pw: clamp(20px, 8cqw, 34px);
+  top: calc(var(--pw) * -2.45);
+  width: var(--pw);
+  height: calc(var(--pw) * 3.288);          /* a kép aránya: 73 × 240 */
+  border: 0;
+  background: url("bilgewater-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
 @media (max-width: 860px) {
@@ -5928,4 +6127,28 @@ html[data-frame="13"] .wheel-wrap .pointer {
   html[data-frame="13"] .banner-content::after { inset: -38.64px -29.4px -39.06px; }
   html[data-frame="13"] .banner-content::after { border-image-width: 75.6px 67.2px 42px; }
   html[data-frame="13"] .banner-content::before { background-size: 144.5px auto, 42px auto; background-position: center top, center bottom 21.42px; }
+}
+
+/* Bilgewater (14) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a
+   szövegnek. A címtábla magától méreteződik (--tw). */
+@media (max-width: 700px) {
+  html[data-frame="14"] .step-label { min-width: 190px; height: 47px; padding: 0 52px 11px; line-height: 36px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 24.4px 57px 22.6px; }
+  html[data-frame="14"] :is(.result, .history) { min-height: 158px; border-image-width: 76.32px 81px 79.92px; }
+  html[data-frame="14"] :is(.result, .history)::before { background-size: 41.76px auto, 25.92px auto; }
+  html[data-frame="14"] .history { padding: 36px 30px 36px; }
+  html[data-frame="14"] .result { padding: 34px 28px 34px; }
+}
+
+@media (max-width: 600px) {
+  html[data-frame="14"] .title-plate { margin-bottom: 48px; }
+  html[data-frame="14"] .subtitle { margin-top: 6px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a végdíszek torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="14"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="14"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  html[data-frame="14"] .champ-banner { margin: 42px auto 30px; padding: 0 36px; }
+  html[data-frame="14"] .banner-content { padding: 16px 22px; }
+  html[data-frame="14"] .banner-content::before,
+  html[data-frame="14"] .banner-content::after { inset: -31.2px -31.6px -16px -31.2px; }
+  html[data-frame="14"] .banner-content::after { border-image-width: 100.8px 80px 19.2px; }
+  html[data-frame="14"] .banner-content::before { background-size: 112.8px auto, 70.4px auto; }
 }
