@@ -5186,7 +5186,7 @@ html[data-frame="11"] :is(.result, .history) {
   min-height: 254px; /* a két sarokszelet és egy rúnaszakasz együtt */
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("freljord-ui-panel.png") 162 114 150 fill / 81px 57px 75px stretch round;
+  border-image: url("freljord-ui-panel.png") 162 114 150 fill / 81px 57px 75px round;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.18)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -5200,8 +5200,8 @@ html[data-frame="11"] :is(.result, .history)::before {
   z-index: -1;
   transform: none;
   background:
-    url("freljord-ui-panel-top.png") center top / 138px auto no-repeat,
-    url("freljord-ui-panel-bot.png") center bottom / 138px auto no-repeat;
+    url("freljord-ui-panel-top.png") center top / 170px auto no-repeat,
+    url("freljord-ui-panel-bot.png") center bottom / 170px auto no-repeat;
   -webkit-mask: none;
   mask: none;
   filter: none;
@@ -5473,7 +5473,7 @@ html[data-frame="11"] .wheel-wrap .pointer {
   html[data-frame="11"] :is(.result, .history) { min-height: 214px; border-image-width: 68.04px 47.88px 63px; }
   html[data-frame="11"] .history { padding: 40px 28px 38px; }
   html[data-frame="11"] .result { padding: 38px 26px 36px; }
-  html[data-frame="11"] :is(.result, .history)::before { background-size: 115.9px auto, 115.9px auto; }
+  html[data-frame="11"] :is(.result, .history)::before { background-size: 142.8px auto, 142.8px auto; }
 }
 
 @media (max-width: 600px) {
