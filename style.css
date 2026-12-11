@@ -5779,10 +5779,10 @@ html[data-frame="14"] .lane-buttons .lane-btn[aria-pressed="true"] {
    az oldalsó lemezek a sarokszeletekben vannak, a köztük lévő rudak sima szakaszok. */
 html[data-frame="14"] :is(.result, .history) {
   isolation: isolate;
-  min-height: 184px;                        /* a két sarokszelet együtt */
+  min-height: 192px;                        /* a két sarokszelet együtt */
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("bilgewater-ui-panel.png") 212 225 222 fill / 89.04px 94.5px 93.24px stretch;
+  border-image: url("bilgewater-ui-panel.png") 234 225 218 fill / 98.28px 94.5px 91.56px stretch;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.14)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -6133,7 +6133,7 @@ html[data-frame="14"] .wheel-wrap .pointer {
    szövegnek. A címtábla magától méreteződik (--tw). */
 @media (max-width: 700px) {
   html[data-frame="14"] .step-label { min-width: 190px; height: 47px; padding: 0 52px 11px; line-height: 36px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 24.4px 57px 22.6px; }
-  html[data-frame="14"] :is(.result, .history) { min-height: 158px; border-image-width: 76.32px 81px 79.92px; }
+  html[data-frame="14"] :is(.result, .history) { min-height: 164px; border-image-width: 84.24px 81px 78.48px; }
   html[data-frame="14"] :is(.result, .history)::before { background-size: 41.76px auto, 25.92px auto; }
   html[data-frame="14"] .history { padding: 36px 30px 36px; }
   html[data-frame="14"] .result { padding: 34px 28px 34px; }
