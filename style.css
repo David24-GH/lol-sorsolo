@@ -2641,6 +2641,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="12"] .site-header,
   html[data-frame="13"] .site-header,
   html[data-frame="14"] .site-header,
+  html[data-frame="15"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2655,6 +2656,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="12"] .frame-picker,
   html[data-frame="13"] .frame-picker,
   html[data-frame="14"] .frame-picker,
+  html[data-frame="15"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -5858,6 +5860,205 @@ html[data-frame="14"] .wheel-wrap .pointer {
     drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
+/* ---------- Rúna téma (15): ősi rúnás kő, izzó cián rúnák és repedések, lebegő kőszilánkok ---------- */
+/* A képkeretek (runa-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt
+   képek. A címtábla egyben háttérkép; a címke két végdíszből és egy ismétlődő rúnasor-mintából
+   áll; a panel és a banner középső szakaszai sima rudak, a díszek (kőcsúcsok, oldaltáblák,
+   kristály) külön kivágások. A téma a közös 6–21-es (html[data-decor]) szabályok után áll, és
+   felülírja az ütközőket. */
+
+/* Címtábla: faragott kőtábla, fent izzó rúnakör, a két végén rúnás kőoszlop. Egyben
+   méreteződik: a szélességet a --tw adja, a magasság, a belső tér és a betűméret ennek a
+   szorzata (a kép aránya 800 × 319). Az alcím a tábla alá kerül. */
+html[data-frame="15"] .title-plate {
+  --tw: min(760px, calc(100vw - 32px));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 0.39875);
+  margin: 0 auto 40px;
+  padding: calc(var(--tw) * 0.1575) calc(var(--tw) * 0.1675) calc(var(--tw) * 0.079);
+  border: 0;
+  border-radius: 0;
+  background: url("runa-ui-title.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="15"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--tw) * 0.038);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.5), 0 2px 4px #000;
+}
+
+html[data-frame="15"] .site-header h1::before,
+html[data-frame="15"] .site-header h1::after { content: none; }
+
+html[data-frame="15"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; }
+
+/* Címkék: kőlap, fent és lent apró izzó rúnasor, a két hegyes végén rúnakör. A kép két
+   végdíszből és köztük egy 65 px-es rúnasor-mintából áll (runa-ui-label.png); a minta
+   vízszintesen ismétlődik (round), így szélesebb címkén sem nyúlnak szét a rúnák. */
+html[data-frame="15"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 200px;
+  height: 46px;                             /* a kép magassága × 0,52 (89 px) */
+  padding: 0 52px;
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("runa-ui-label.png") 1 92 1 92 fill / 0.52px 47.84px 0.52px 47.84px round stretch;
+  background: none;
+  clip-path: none;
+  line-height: 46px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="15"] .step-label::before { content: none; }
+
+/* Lane gombok: faragott kőkeret, fent és lent rúnakör, oldalt rúnák (egyben méretezve); a
+   kiválasztottnak a belseje ciánkéken izzik. */
+html[data-frame="15"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 15px 10px 17px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("runa-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="15"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.5)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="15"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="15"] .lane-btn img { width: 50%; }
+
+html[data-frame="15"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("runa-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="15"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): repedezett kőkeret izzó cián repedésekkel
+   (runa-ui-panel.png), fent és lent középen kőcsúcs (-top, -bot), a két oldal közepén rúnás
+   kőtábla (-left, -right). A táblák mindig az oldal nyújtott szakaszának közepén ülnek (az
+   alsó sarokszelet magasabb, ezért 9 px-szel a panel közepe fölött). */
+html[data-frame="15"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 198px;                        /* a teljes kép magassága × 0,42: a táblák nem érnek a sarkokba */
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("runa-ui-panel.png") 121 125 164 120 fill / 50.82px 52.5px 68.88px 50.4px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.14)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="15"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("runa-ui-panel-top.png") center top / 119.28px auto no-repeat,
+    url("runa-ui-panel-bot.png") center bottom / 119.28px auto no-repeat,
+    url("runa-ui-panel-left.png") left 0 top calc(50% - 9px) / 33.6px auto no-repeat,
+    url("runa-ui-panel-right.png") right 0 top calc(50% - 9px) / 33.6px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="15"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="15"] .history { padding: 40px 40px 44px; }
+html[data-frame="15"] .result { padding: 38px 38px 42px; }
+html[data-frame="15"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="15"] .build-card { border-top: 0; }
+html[data-frame="15"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: vékony ezüst rudak izzó cián vonallal, oldalt rúnás kőmonolitok lebegő
+   szilánkokkal, fent középen kék kristály (-top); belül átlátszó, így a splash kép látszik
+   (runa-ui-banner.png). Magasabb bannernél a monolit rúnás középső sávja ismétlődik (round),
+   így a rúnaoszlop hosszabb lesz, nem nyúlik. */
+html[data-frame="15"] .champ-banner { margin: 60px auto 40px; padding: 0 56px; }
+
+html[data-frame="15"] .banner-content {
+  overflow: visible;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="15"] .banner-content::before,
+html[data-frame="15"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -50.4px -54px -30px;               /* a nyílás széle a képen × 0,6 */
+  pointer-events: none;
+}
+
+html[data-frame="15"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("runa-ui-banner.png") 127 175 190 / 76.2px 105px 114px stretch round;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.2)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="15"] .banner-content::before {
+  z-index: 1;
+  background: url("runa-ui-banner-top.png") center top / 150px auto no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Kerékmutató: izzó rúnakör hosszú, vékony ezüst tüskével (runa-ui-pointer.png) a háromszög
+   helyett. */
+html[data-frame="15"] .wheel-wrap .pointer {
+  --pw: clamp(22px, 9cqw, 38px);
+  top: calc(var(--pw) * -1.45);
+  width: var(--pw);
+  height: calc(var(--pw) * 2.286);          /* a kép aránya: 105 × 240 */
+  border: 0;
+  background: url("runa-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
 @media (max-width: 860px) {
@@ -6151,4 +6352,31 @@ html[data-frame="14"] .wheel-wrap .pointer {
   html[data-frame="14"] .banner-content::after { inset: -31.2px -31.6px -16px -31.2px; }
   html[data-frame="14"] .banner-content::after { border-image-width: 100.8px 80px 19.2px; }
   html[data-frame="14"] .banner-content::before { background-size: 112.8px auto, 70.4px auto; }
+}
+
+/* Rúna (15) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek.
+   A címtábla magától méreteződik (--tw). */
+@media (max-width: 700px) {
+  html[data-frame="15"] .step-label { min-width: 190px; height: 42px; padding: 0 46px; line-height: 42px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0.47px 43.24px; }
+  html[data-frame="15"] :is(.result, .history) { min-height: 170px; border-image-width: 43.56px 45px 59.04px 43.2px; }
+  html[data-frame="15"] :is(.result, .history)::before {
+    background-size: 102.24px auto, 102.24px auto, 28.8px auto, 28.8px auto;
+    background-position: center top, center bottom, left 0 top calc(50% - 7.74px), right 0 top calc(50% - 7.74px);
+  }
+  html[data-frame="15"] .history { padding: 34px 32px 38px; }
+  html[data-frame="15"] .result { padding: 32px 30px 36px; }
+}
+
+@media (max-width: 600px) {
+  html[data-frame="15"] .title-plate { margin-bottom: 48px; }
+  html[data-frame="15"] .subtitle { margin-top: 6px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a végdíszek torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="15"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="15"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  html[data-frame="15"] .champ-banner { margin: 46px auto 30px; padding: 0 44px; }
+  html[data-frame="15"] .banner-content { padding: 16px 22px; }
+  html[data-frame="15"] .banner-content::before,
+  html[data-frame="15"] .banner-content::after { inset: -40.32px -43.2px -24px; }
+  html[data-frame="15"] .banner-content::after { border-image-width: 60.96px 84px 91.2px; }
+  html[data-frame="15"] .banner-content::before { background-size: 120px auto; }
 }
