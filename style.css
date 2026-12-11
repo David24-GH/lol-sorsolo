@@ -5910,7 +5910,8 @@ html[data-frame="15"] .subtitle { position: absolute; top: 100%; left: 0; right:
 
 /* Címkék: kőlap, fent és lent apró izzó rúnasor, a két hegyes végén rúnakör. A kép két
    végdíszből és köztük egy 195 px-es rúnasor-mintából áll (runa-ui-label.png; fent és lent
-   más-más véletlen sorrendű jelekkel, ugyanabból a 20 rúnából, mint a panel tábláin); a minta
+   más-más véletlen sorrendű, külön erre a keskeny sávra rajzolt lapos, széles rúnákkal, kevés
+   fénnyel, hogy kicsinyítve is élesek maradjanak); a minta
    vízszintesen ismétlődik (round), így szélesebb címkén sem nyúlnak szét a rúnák. */
 html[data-frame="15"] .step-label {
   box-sizing: border-box;
