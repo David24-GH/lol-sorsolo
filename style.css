@@ -2644,6 +2644,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="15"] .site-header,
   html[data-frame="16"] .site-header,
   html[data-frame="17"] .site-header,
+  html[data-frame="18"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2661,6 +2662,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="15"] .frame-picker,
   html[data-frame="16"] .frame-picker,
   html[data-frame="17"] .frame-picker,
+  html[data-frame="18"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -6495,6 +6497,206 @@ html[data-frame="17"] .wheel-wrap .pointer {
     drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
+/* ---------- Kerekerdő téma (18): csavart sötét fa és indák, lila levelek, ciánkék gombák és szemek ---------- */
+/* A képkeretek (kerekerdo-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt
+   képek. A címtábla egyben háttérkép; a címke két indás végdarabból és egy sima sínből áll; a
+   panel és a banner a sarkokból és egy-egy ismétlődő szakaszból van összerakva (átúsztatott
+   illesztésekkel), így hosszabb panelen, magasabb banneren sem nyúlnak csíkká az indák. A középső
+   díszek (cián szem, levélcsokor, kis rózsaszín dísz) külön kivágások. */
+
+/* Címtábla: ovális rózsaszínes fémkeret indákkal, fent cián kristályszemmel, lent kis cián kővel,
+   a két végén csavart ágak levelekkel és egy-egy világító gombával. Egyben méreteződik: a
+   szélességet a --tw adja, a magasság, a belső tér és a betűméret ennek a szorzata (800 × 315). */
+html[data-frame="18"] .title-plate {
+  --tw: min(760px, calc(100vw - 32px));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 0.394);
+  margin: 0 auto 34px;
+  padding: calc(var(--tw) * 0.12) calc(var(--tw) * 0.18) calc(var(--tw) * 0.1);
+  border: 0;
+  border-radius: 0;
+  background: url("kerekerdo-ui-title.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.18)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="18"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--tw) * 0.04);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.45), 0 2px 4px #000;
+}
+
+html[data-frame="18"] .site-header h1::before,
+html[data-frame="18"] .site-header h1::after { content: none; }
+
+html[data-frame="18"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; }
+
+/* Címkék: vékony rózsaszínes sín, a két végén spirálba csavarodó inda cián spórafénnyel, amely a
+   sín szélén fut tovább (kerekerdo-ui-label.png, 720 × 78; a jobb vége a bal tükörképe). A két
+   300 px-es végdarab marad, a sima sín nyúlik, ezért a címke legalább a két végdarab szélességű.
+   Az inda csak a sín szélén fut, a sötét belső sávban (y = 26…62) a szöveg szabadon elfér. */
+html[data-frame="18"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 390px;                         /* 2 × 300 × 0,641 */
+  height: 50px;                             /* a kép magassága × 0,641 (78 px) */
+  padding: 6px 72px 0;                      /* a spirál a sínen x = 109-ig tart; a belső sáv közepe lejjebb van */
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("kerekerdo-ui-label.png") 0 300 0 300 fill / 0 192.3px 0 192.3px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 44px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="18"] .step-label::before { content: none; }
+
+/* Lane gombok: csavart fakeret, a sarkokon világító gombákkal (egyben méretezve); a kiválasztottnak
+   a belseje ciánkéken izzik. */
+html[data-frame="18"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 10px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("kerekerdo-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="18"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.5)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="18"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="18"] .lane-btn img { width: 50%; }
+
+html[data-frame="18"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("kerekerdo-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="18"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): fonott indakeret, a sarkokon levelekkel és világító
+   gombákkal, fent lelógó mohával (kerekerdo-ui-panel.png), fent középen cián szem (-top). A kép
+   sarokszeletekből és egy-egy fonott szakaszból áll; a szakasz vége átúszik a saját elejébe, így
+   minden oldal ismétlődik (round), az indák hosszú panelen sem nyúlnak meg. */
+html[data-frame="18"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 220px;                        /* a két sarokszelet + egy ismétlődő szakasz nagyobb része */
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("kerekerdo-ui-panel.png") 165 170 161 170 fill / 74.25px 76.5px 72.45px 76.5px round;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.1)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="18"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background: url("kerekerdo-ui-panel-top.png") center top / 67.5px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="18"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="18"] .history { padding: 36px 40px 34px; }
+html[data-frame="18"] .result { padding: 36px 38px 34px; }
+html[data-frame="18"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="18"] .build-card { border-top: 0; }
+html[data-frame="18"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: két oldalt csavart fatörzs cián szemmel, a tövükben gombacsokorral, fent ágakból
+   font sáv levelekkel és lelógó mohával, lent vékony rózsaszínes sín (kerekerdo-ui-banner.png, a
+   sarkokból, egy ágas szakaszból és egy törzsszakaszból összerakva). Fent középen levélcsokor, lent
+   kis rózsaszín dísz (-top, -bot). A belseje átlátszó, így a splash kép látszik; a gombák belógnak
+   a kép alsó sarkaiba, ezért a tartalom oldalt beljebb kezdődik. */
+html[data-frame="18"] .champ-banner { margin: 52px auto 46px; padding: 0 90px; }
+
+html[data-frame="18"] .banner-content {
+  overflow: visible;
+  padding: 22px 70px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+html[data-frame="18"] .banner-content::before,
+html[data-frame="18"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -35.7px -84px -33.6px -84.7px;     /* a nyílás széle a képen × 0,7 */
+  pointer-events: none;
+}
+
+html[data-frame="18"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("kerekerdo-ui-banner.png") 160 295 141 / 112px 206.5px 98.7px round;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.16)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="18"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("kerekerdo-ui-banner-top.png") center top / 161px auto no-repeat,
+    url("kerekerdo-ui-banner-bot.png") center bottom / 63px auto no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Kerékmutató: rózsaszínes levélpenge cián kővel és lila levelekkel (kerekerdo-ui-pointer.png) a
+   háromszög helyett. */
+html[data-frame="18"] .wheel-wrap .pointer {
+  --pw: clamp(24px, 10cqw, 46px);
+  top: calc(var(--pw) * -1.25);
+  width: var(--pw);
+  height: calc(var(--pw) * 2.222);          /* a kép aránya: 108 × 240 */
+  border: 0;
+  background: url("kerekerdo-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
@@ -6868,4 +7070,29 @@ html[data-frame="17"] .wheel-wrap .pointer {
   html[data-frame="17"] .banner-content::after { inset: -38.5px -27.5px -33px -27px; }
   html[data-frame="17"] .banner-content::after { border-image-width: 82.5px 64.9px 50.05px; }
   html[data-frame="17"] .banner-content::before { background-size: 193.6px auto, 193.6px auto; }
+}
+
+/* Kerekerdő (18) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek.
+   A címtábla magától méreteződik (--tw). */
+@media (max-width: 700px) {
+  html[data-frame="18"] .step-label { min-width: 310px; height: 40px; padding: 5px 58px 0; line-height: 35px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0 153.8px; }
+  html[data-frame="18"] :is(.result, .history) { min-height: 195px; border-image-width: 66px 68px 64.4px 68px; }
+  html[data-frame="18"] :is(.result, .history)::before { background-size: 60px auto; }
+  html[data-frame="18"] .history { padding: 32px 34px 30px; }
+  html[data-frame="18"] .result { padding: 32px 32px 30px; }
+}
+
+@media (max-width: 600px) {
+  html[data-frame="18"] .title-plate { margin-bottom: 40px; }
+  html[data-frame="18"] .subtitle { margin-top: 4px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a végdíszek torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="18"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="18"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  /* A banner itt magasabb (a szöveg több sorba törik): a törzsek szakasza többször ismétlődik. */
+  html[data-frame="18"] .champ-banner { margin: 36px auto 34px; padding: 0 56px; }
+  html[data-frame="18"] .banner-content { padding: 14px 36px; }
+  html[data-frame="18"] .banner-content::before,
+  html[data-frame="18"] .banner-content::after { inset: -22.95px -54px -21.6px -54.45px; }
+  html[data-frame="18"] .banner-content::after { border-image-width: 72px 132.75px 63.45px; }
+  html[data-frame="18"] .banner-content::before { background-size: 103.5px auto, 40.5px auto; }
 }
