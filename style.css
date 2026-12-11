@@ -2639,6 +2639,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="10"] .site-header,
   html[data-frame="11"] .site-header,
   html[data-frame="12"] .site-header,
+  html[data-frame="13"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2651,6 +2652,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="10"] .frame-picker,
   html[data-frame="11"] .frame-picker,
   html[data-frame="12"] .frame-picker,
+  html[data-frame="13"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -5473,6 +5475,190 @@ html[data-frame="12"] .wheel-wrap .pointer {
     drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
+/* ---------- Ionia téma (13): halvány ezüst, türkiz szellemgömbök, szilvalila selyem, cseresznyevirág ---------- */
+/* A képkeretek (ionia-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön
+   rajzolt képek. A címtábla egyben háttérkép (a cseresznyeágak a teljes magasságot
+   kitöltik); a címke, a panel és a banner középső szakaszai sima ezüstrudak. A panel
+   szándékosan nem tükörszimmetrikus: a bal felső és a jobb alsó sarokban van egy-egy
+   cseresznyeág. A téma a közös 6–21-es (html[data-decor]) szabályok után áll, és felülírja
+   az ütközőket. */
+
+/* Címtábla: ezüstkeret türkiz gömbbel, a két végén körbefonódó cseresznyeág lila selyemmel.
+   Egyben méreteződik: a szélességet a --tw adja, a magasság, a belső tér és a betűméret
+   ennek a szorzata (a kép aránya 800 × 336). Az alcím a tábla alá kerül. */
+html[data-frame="13"] .title-plate {
+  --tw: min(760px, calc(100vw - 32px));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 0.42);
+  margin: 0 auto 40px;
+  padding: calc(var(--tw) * 0.115) calc(var(--tw) * 0.13) calc(var(--tw) * 0.121);
+  border: 0;
+  border-radius: 0;
+  background: url("ionia-ui-title.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="13"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--tw) * 0.044);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.5), 0 2px 4px #000;
+}
+
+html[data-frame="13"] .site-header h1::before,
+html[data-frame="13"] .site-header h1::after { content: none; }
+
+html[data-frame="13"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; }
+
+/* Címkék: ezüstrúd türkiz vonallal, a két végén ívelt levélpengék türkiz gömbbel. A
+   végdíszek a sarokszeletben vannak, és függőlegesen sem nyúlnak. */
+html[data-frame="13"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 200px;
+  height: 48px;                             /* a kép magassága × 0,42 (116 px) */
+  padding: 2px 60px 0;
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("ionia-ui-label.png") 60 150 54 150 fill / 25.2px 63px 22.68px 63px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 46px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="13"] .step-label::before { content: none; }
+
+/* Lane gombok: ívelt ezüstkeret, fent-lent türkiz gömb, oldalt türkiz láng lila selyemmel
+   (egyben méretezve); a kiválasztottnak a belseje türkizen izzik. */
+html[data-frame="13"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 15px 10px 17px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("ionia-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="13"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.5)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="13"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="13"] .lane-btn img { width: 50%; }
+
+html[data-frame="13"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("ionia-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="13"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): vékony ezüstkeret türkiz belső vonallal, a bal felső
+   és a jobb alsó sarokban cseresznyeág (ionia-ui-panel.png). Az ágak a sarokszeletekben
+   vannak, a köztük lévő rudak sima ezüst szakaszok, így bármekkora panelen ép marad. */
+html[data-frame="13"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 172px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("ionia-ui-panel.png") 170 235 173 270 fill / 85px 117.5px 86.5px 135px stretch;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.14)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+html[data-frame="13"] :is(.result, .history)::before,
+html[data-frame="13"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="13"] .history { padding: 46px 30px 40px 32px; }
+html[data-frame="13"] .result { padding: 44px 28px 38px 30px; }
+html[data-frame="13"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="13"] .build-card { border-top: 0; }
+html[data-frame="13"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: vékony ezüstkeret, fent kék csempés templomtető-ív türkiz lótusszal
+   (-top), a sarkokban türkiz gömb és lelógó lila selyem, lent kis türkiz kő (-bot); belül
+   átlátszó, így a splash kép látszik (ionia-ui-banner.png). Magasabb bannernél a selyem
+   hosszabbodik meg. */
+html[data-frame="13"] .champ-banner { margin: 64px auto 52px; padding: 0 46px; }
+
+html[data-frame="13"] .banner-content {
+  overflow: visible;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+html[data-frame="13"] .banner-content::before,
+html[data-frame="13"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -55.2px -42px -55.8px;             /* a nyílás széle a képen × 0,6 */
+  pointer-events: none;
+}
+
+html[data-frame="13"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("ionia-ui-banner.png") 180 160 100 / 108px 96px 60px stretch;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="13"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("ionia-ui-banner-top.png") center top / 206.4px auto no-repeat,
+    url("ionia-ui-banner-bot.png") center bottom 30.6px / 60px auto no-repeat;
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.3));
+}
+
+/* Kerékmutató: lila-ezüst lótuszvirág türkiz szívvel, hosszú ezüst tüskeheggyel
+   (ionia-ui-pointer.png) a háromszög helyett. */
+html[data-frame="13"] .wheel-wrap .pointer {
+  --pw: clamp(30px, 12cqw, 54px);
+  top: calc(var(--pw) * -1.1);
+  width: var(--pw);
+  height: calc(var(--pw) * 1.951);          /* a kép aránya: 123 × 240 */
+  border: 0;
+  background: url("ionia-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
 @media (max-width: 860px) {
@@ -5719,4 +5905,27 @@ html[data-frame="12"] .wheel-wrap .pointer {
   html[data-frame="12"] .banner-content::after { inset: -13.02px -21.84px -14.7px; }
   html[data-frame="12"] .banner-content::after { border-image-width: 48.72px 94.5px 62.16px; }
   html[data-frame="12"] .banner-content::before { background-size: 157.9px auto, 100.8px auto; }
+}
+
+/* Ionia (13) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek.
+   A címtábla magától méreteződik (--tw). */
+@media (max-width: 700px) {
+  html[data-frame="13"] .step-label { min-width: 190px; height: 44px; padding: 2px 52px 0; line-height: 42px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 22.8px 57px 20.52px; }
+  html[data-frame="13"] :is(.result, .history) { min-height: 145px; border-image-width: 71.4px 98.7px 72.66px 113.4px; }
+  html[data-frame="13"] .history { padding: 40px 24px 34px 26px; }
+  html[data-frame="13"] .result { padding: 38px 22px 32px 24px; }
+}
+
+@media (max-width: 600px) {
+  html[data-frame="13"] .title-plate { margin-bottom: 48px; }
+  html[data-frame="13"] .subtitle { margin-top: 6px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a végdíszek torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="13"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="13"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  html[data-frame="13"] .champ-banner { margin: 48px auto 42px; padding: 0 32px; }
+  html[data-frame="13"] .banner-content { padding: 16px 22px; }
+  html[data-frame="13"] .banner-content::before,
+  html[data-frame="13"] .banner-content::after { inset: -38.64px -29.4px -39.06px; }
+  html[data-frame="13"] .banner-content::after { border-image-width: 75.6px 67.2px 42px; }
+  html[data-frame="13"] .banner-content::before { background-size: 144.5px auto, 42px auto; background-position: center top, center bottom 21.42px; }
 }
