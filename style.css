@@ -2643,6 +2643,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="14"] .site-header,
   html[data-frame="15"] .site-header,
   html[data-frame="16"] .site-header,
+  html[data-frame="17"] .site-header,
   html[data-frame="2"] .site-header { padding-top: 72px; }
   html[data-frame="1"] .frame-picker,
   html[data-frame="3"] .frame-picker,
@@ -2659,6 +2660,7 @@ html[data-frame="2"] .wheel-wrap canvas {
   html[data-frame="14"] .frame-picker,
   html[data-frame="15"] .frame-picker,
   html[data-frame="16"] .frame-picker,
+  html[data-frame="17"] .frame-picker,
   html[data-frame="2"] .frame-picker { flex-direction: row; align-items: center; }
 }
 
@@ -6280,6 +6282,219 @@ html[data-frame="16"] .wheel-wrap .pointer {
     drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
 }
 
+/* ---------- Égi téma (17): rózsaarany fém, pályagyűrűk, csillagok, holdsarló, lila-cián csillagfény ---------- */
+/* A képkeretek (egi-ui-*.png) a kiválasztott javaslatok alapján GPT image-dzsel külön rajzolt
+   képek. A címtábla egyben háttérkép; a címke két csillagképes végdarabból és egy sima sínből
+   áll; a panel oldalán a csillagképes sáv (gömbbel) ismétlődik, a banner felső és alsó csillagos
+   sávja egy ismétlődő szakaszból áll, így semmi nem nyúlik csíkká. A középső díszek (csillag
+   gyűrűben, holdsarló, csillag) külön kivágások. */
+
+/* Címtábla: ovális rózsaarany tábla keresztező pályagyűrűkkel, fent nagy csillaggal, lent
+   rombusz kristállyal. Egyben méreteződik: a szélességet a --tw adja, a magasság, a belső tér és
+   a betűméret ennek a szorzata (a kép aránya 800 × 316). A gyűrűk közti rések átlátszók. */
+html[data-frame="17"] .title-plate {
+  --tw: min(760px, calc(100vw - 32px));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 0.395);
+  margin: 0 auto 34px;
+  padding: calc(var(--tw) * 0.136) calc(var(--tw) * 0.145) calc(var(--tw) * 0.1);
+  border: 0;
+  border-radius: 0;
+  background: url("egi-ui-title.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.2)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="17"] .site-header h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--tw) * 0.04);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 0 14px rgba(var(--blue-rgb), 0.45), 0 2px 4px #000;
+}
+
+html[data-frame="17"] .site-header h1::before,
+html[data-frame="17"] .site-header h1::after { content: none; }
+
+html[data-frame="17"] .subtitle { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; }
+
+/* Címkék: vékony rózsaarany sín, a két végén csillagképpé ágazó rombusz (egi-ui-label.png,
+   720 × 78). A két 132 px-es végdarab marad, a sima sín nyúlik; a középső kis csillag
+   (egi-ui-label-mid.png) külön réteg, így hosszabb feliratnál is középen marad. */
+html[data-frame="17"] .step-label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 210px;
+  height: 50px;                             /* a kép magassága × 0,641 (78 px) */
+  padding: 0 80px;                          /* a csillagkép a sínen x = 125-ig tart (× 0,641) */
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+  border-image: url("egi-ui-label.png") 0 132 0 132 fill / 0 84.6px 0 84.6px stretch;
+  background: none;
+  clip-path: none;
+  line-height: 50px;
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="17"] .step-label::before {
+  inset: 0 auto;
+  left: 50%;
+  width: 30.8px;
+  z-index: -1;
+  border-radius: 0;
+  transform: translateX(-50%);
+  background: url("egi-ui-label-mid.png") center / 100% 100% no-repeat;
+  clip-path: none;
+}
+
+/* Lane gombok: rózsaarany keret lila kristályszegéllyel, csillagokkal a sarkokon és az oldalak
+   közepén (egyben méretezve); a kiválasztottnak a belseje ciánkéken izzik. */
+html[data-frame="17"] .lane-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 10px 14px;
+  gap: 1px;
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("egi-ui-lane.png") 50% fill / 50% stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  transition: filter 0.15s, color 0.15s, transform 0.15s;
+}
+
+html[data-frame="17"] .lane-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 0 6px rgba(var(--blue-rgb), 0.5)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="17"] .lane-buttons { grid-template-columns: repeat(5, minmax(0, 82px)); }
+html[data-frame="17"] .lane-btn img { width: 50%; }
+
+html[data-frame="17"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("egi-ui-lane-glow.png") 50% fill / 50% stretch;
+  pointer-events: none;
+}
+
+html[data-frame="17"] .lane-buttons .lane-btn[aria-pressed="true"] {
+  border-color: transparent;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+/* Panelek (build kártya, előzmények): rózsaarany keret cián belső vonallal, a sarkokon
+   csillagokkal (egi-ui-panel.png), fent és lent középen csillag gyűrűben (-top, -bot). Az
+   oldalakon a csillagképes sáv a gömbbel együtt ismétlődik (round). A kép a gömbtől lefelé eső
+   rész és a tükörképe (a gömb maga eredeti), így egy ismétlődő szakasz két vége pontosan
+   egyezik: az ívek a határon csúcsban találkoznak, a csillagok hosszú panelen sem nyúlnak meg. */
+html[data-frame="17"] :is(.result, .history) {
+  isolation: isolate;
+  min-height: 220px;                        /* a két sarokszelet + egy ismétlődő szakasz nagyobb része */
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("egi-ui-panel.png") 84 94 84 96 fill / 37.8px 42.3px 37.8px 43.2px stretch round;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.12)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="17"] :is(.result, .history)::before {
+  inset: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: none;
+  background:
+    url("egi-ui-panel-top.png") center top / 50.4px auto no-repeat,
+    url("egi-ui-panel-bot.png") center bottom / 50.4px auto no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+}
+
+html[data-frame="17"] :is(.result, .history)::after { content: none; }
+
+html[data-frame="17"] .history { padding: 32px 36px 34px; }
+html[data-frame="17"] .result { padding: 32px 34px 34px; }
+html[data-frame="17"] .result-placeholder { padding: 34px 20px; }
+html[data-frame="17"] .build-card { border-top: 0; }
+html[data-frame="17"] .history-entry { border-radius: 4px; }
+
+/* Champion banner: fent és lent csillagos sáv csillagképekkel, oldalt kristályoszlop körül
+   csavarodó szalagok, amelyek középen befelé csúcsosodnak (egi-ui-banner.png, a sarkokból és egy
+   ismétlődő csillagos szakaszból összerakva). Fent középen holdsarló, lent csillag a keresztező
+   szalagokkal (-top, -bot). A belseje átlátszó, így a splash kép látszik; a szalagok csúcsa
+   belóg a képbe, ezért a tartalom oldalt beljebb kezdődik. Az oldal a V csúcsa körül ismétlődik
+   (round): a csúcs alatti rész a fölötte lévő tükörképe, így magasabb bannernél (mobilon) a
+   szalag cikcakkban több csúccsal fut le, nem nyúlik meg. */
+html[data-frame="17"] .champ-banner { margin: 66px auto 58px; padding: 0 48px; }
+
+html[data-frame="17"] .banner-content {
+  overflow: visible;
+  padding: 22px 62px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+html[data-frame="17"] .banner-content::before,
+html[data-frame="17"] .banner-content::after {
+  content: '';
+  position: absolute;
+  inset: -56px -40px -48px -39.2px;         /* a nyílás széle a képen × 0,8 */
+  pointer-events: none;
+}
+
+html[data-frame="17"] .banner-content::after {
+  border: 0 solid transparent;
+  border-image: url("egi-ui-banner.png") 150 118 91 / 120px 94.4px 72.8px round round;
+  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.18)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+html[data-frame="17"] .banner-content::before {
+  z-index: 1;
+  background:
+    url("egi-ui-banner-top.png") center top / 281.6px auto no-repeat,
+    url("egi-ui-banner-bot.png") center bottom / 281.6px auto no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Kerékmutató: karcsú csillagtőr cián csillaggal a markolatán (egi-ui-pointer.png) a háromszög
+   helyett. */
+html[data-frame="17"] .wheel-wrap .pointer {
+  --pw: clamp(18px, 7.5cqw, 34px);
+  top: calc(var(--pw) * -2.3);
+  width: var(--pw);
+  height: calc(var(--pw) * 3.582);          /* a kép aránya: 67 × 240 */
+  border: 0;
+  background: url("egi-ui-pointer.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.6))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
 
 /* Keskeny nézetben a „Keret” gomb csak ikon: pontos kör, az ikon középen
    (a témák ::before ikonjának bal margója a felirat miatt kell, itt nem). */
@@ -6627,4 +6842,30 @@ html[data-frame="16"] .wheel-wrap .pointer {
   html[data-frame="16"] .banner-content::after { inset: -53.28px -48px -52.32px; }
   html[data-frame="16"] .banner-content::after { border-image-width: 96px 81.6px 59.52px; }
   html[data-frame="16"] .banner-content::before { background-size: 91.2px auto, 91.2px auto; background-position: center top, center bottom 18.72px; }
+}
+
+/* Égi (17) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek.
+   A címtábla magától méreteződik (--tw). */
+@media (max-width: 700px) {
+  html[data-frame="17"] .step-label { min-width: 190px; height: 44px; padding: 0 70px; line-height: 44px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 0 74.5px; }
+  html[data-frame="17"] .step-label::before { width: 27.1px; }
+  html[data-frame="17"] :is(.result, .history) { min-height: 195px; border-image-width: 33.6px 37.6px 33.6px 38.4px; }
+  html[data-frame="17"] :is(.result, .history)::before { background-size: 44.8px auto, 44.8px auto; }
+  html[data-frame="17"] .history { padding: 28px 30px 30px; }
+  html[data-frame="17"] .result { padding: 28px 28px 30px; }
+}
+
+@media (max-width: 600px) {
+  html[data-frame="17"] .title-plate { margin-bottom: 40px; }
+  html[data-frame="17"] .subtitle { margin-top: 4px; font-size: 0.88rem; }
+  /* A címke nem lehet kétsoros (a végdíszek torzulnának): a zárójeles megjegyzés a tábla alá kerül. */
+  html[data-frame="17"] .step-label:has(span) { margin-bottom: 26px; }
+  html[data-frame="17"] .step-label span { position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; line-height: 1.3; font-size: 0.72rem; text-shadow: 0 1px 2px #000; }
+  /* A banner itt magasabb (a szöveg több sorba törik): az oldalak cikcakkja többször ismétlődik. */
+  html[data-frame="17"] .champ-banner { margin: 46px auto 40px; padding: 0 28px; }
+  html[data-frame="17"] .banner-content { padding: 14px 34px; }
+  html[data-frame="17"] .banner-content::before,
+  html[data-frame="17"] .banner-content::after { inset: -38.5px -27.5px -33px -27px; }
+  html[data-frame="17"] .banner-content::after { border-image-width: 82.5px 64.9px 50.05px; }
+  html[data-frame="17"] .banner-content::before { background-size: 193.6px auto, 193.6px auto; }
 }
