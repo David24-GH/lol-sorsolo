@@ -5178,14 +5178,15 @@ html[data-frame="11"] .lane-buttons .lane-btn[aria-pressed="true"] {
 }
 
 /* Panelek (build kártya, előzmények): ezüstacél keret jégkristály-csokrokkal a sarkokon,
-   fent-lent középen kristállyal, az oldalakon izzó rúnaoszloppal (freljord-ui-panel.png +
-   -top, -bot, -left, -right). A rúnaoszlop egyben, függőlegesen középen ül. */
+   fent-lent középen kristállyal, az oldalakon végig izzó rúnákkal (freljord-ui-panel.png +
+   -top, -bot). Az oldal egy négyrúnás szakasza ismétlődik (stretch round), a szelethatárok
+   a rúnák közti hézagban, a sarkok szürke kivezetése után vannak. */
 html[data-frame="11"] :is(.result, .history) {
   isolation: isolate;
-  min-height: 250px; /* a két sarokszelet és a rúnaoszlop együtt */
+  min-height: 254px; /* a két sarokszelet és egy rúnaszakasz együtt */
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("freljord-ui-panel.png") 148 114 140 fill / 74px 57px 70px stretch;
+  border-image: url("freljord-ui-panel.png") 162 114 150 fill / 81px 57px 75px stretch round;
   background: none;
   box-shadow: none;
   filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.18)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
@@ -5200,9 +5201,7 @@ html[data-frame="11"] :is(.result, .history)::before {
   transform: none;
   background:
     url("freljord-ui-panel-top.png") center top / 138px auto no-repeat,
-    url("freljord-ui-panel-bot.png") center bottom / 138px auto no-repeat,
-    url("freljord-ui-panel-left.png") left 0 top calc(50% + 2px) / 36px auto no-repeat,
-    url("freljord-ui-panel-right.png") right 0 top calc(50% + 2px) / 36px auto no-repeat;
+    url("freljord-ui-panel-bot.png") center bottom / 138px auto no-repeat;
   -webkit-mask: none;
   mask: none;
   filter: none;
@@ -5471,10 +5470,10 @@ html[data-frame="11"] .wheel-wrap .pointer {
 @media (max-width: 700px) {
   html[data-frame="11"] .step-label { min-width: 210px; height: 40px; padding: 5px 54px 0; line-height: 35px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 19.2px 50.4px 20px; }
   html[data-frame="11"] .step-label::before { background-size: 75.2px auto; }
-  html[data-frame="11"] :is(.result, .history) { min-height: 212px; border-image-width: 62.16px 47.88px 58.8px; }
+  html[data-frame="11"] :is(.result, .history) { min-height: 214px; border-image-width: 68.04px 47.88px 63px; }
   html[data-frame="11"] .history { padding: 40px 28px 38px; }
   html[data-frame="11"] .result { padding: 38px 26px 36px; }
-  html[data-frame="11"] :is(.result, .history)::before { background-size: 115.9px auto, 115.9px auto, 30.24px auto, 30.24px auto; background-position: center top, center bottom, left 0 top calc(50% + 1.7px), right 0 top calc(50% + 1.7px); }
+  html[data-frame="11"] :is(.result, .history)::before { background-size: 115.9px auto, 115.9px auto; }
 }
 
 @media (max-width: 600px) {
