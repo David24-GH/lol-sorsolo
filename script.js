@@ -1898,12 +1898,15 @@
 
   // A régiós keretek gombján a régió játékbeli címere látszik a téma ikonja helyett:
   // a kliens régió-idézői ikonjai (CommunityDragon profile-icons, a régió neve → ikon id).
+  // A Bilgewater idézői ikonja tűzvörös, nem illett a témához: helyette a játék fehér
+  // Bilgewater-címeréből (region_icon_bilgewater) színezett saját kép (bilgewater-logo.png).
   const REGION_LOGOS = {
     piltover: 1448, zaun: 1449, 'shadow-isles': 3554, shurima: 3555, 'mount-targon': 3551,
-    freljord: 3556, ionia: 3382, bilgewater: 903, noxus: 3368, void: 3369,
+    freljord: 3556, ionia: 3382, bilgewater: 'bilgewater-logo.png', noxus: 3368, void: 3369,
   };
   const regionLogo = id => {
     const icon = REGION_LOGOS[regionOf(id)];
+    if (typeof icon === 'string') return icon;
     return icon ? `${CDRAGON}rcp-be-lol-game-data/global/default/v1/profile-icons/${icon}.jpg` : null;
   };
 
