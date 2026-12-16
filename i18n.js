@@ -452,5 +452,6 @@ window.LOL_BUILD_TEXT = {
     enchanter: ['Enchanter', 'Shields and heals: your team becomes your weapon.'],
     ms: ['Movement speed', "Nobody catches you: you're the fastest one on the map."],
     haste: ['Ability haste', 'Barely any cooldowns: one ability after another.'],
+    heal: ['Healing mage', 'Your damage heals your team: burn the enemy and your allies stay at full health.'],
   },
 };

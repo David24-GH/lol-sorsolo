@@ -35,11 +35,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build generation (big picture)
 
 - `profileOf(champ)` derives AP/AD/tank/melee/mana traits from Riot `info`, tags and range, adjusted by override sets: `AP_EXTRA`, `AD_EXTRA`, `AP_EXCLUDE`, `CRIT_EXTRA`, `ONHIT_EXTRA`, `APTANK_EXTRA`, `INFO_FIX`, …
-- `BUILDS` holds the 13 build types. Each has:
+- `BUILDS` holds the 14 build types. Each has:
   - `pool` (item ids; may be per profile kind `{ap, ad, tank}`) and an optional `rangedPool`;
   - `must`, `boots`, `keystones`, `shards`;
   - `ok(profile)`, which decides whether a champion gets that build.
-- Some builds use curated champion lists instead of heuristics: `MS_CHAMPS`, `HASTE_CHAMPS`, `TANK_CHAMPS`, `HP_CHAMPS`, `LIFESTEAL_CHAMPS`. `EXTRA_BUILDS` adds community fun builds per champion.
+- Some builds use curated champion lists instead of heuristics: `MS_CHAMPS`, `HASTE_CHAMPS`, `TANK_CHAMPS`, `HP_CHAMPS`, `LIFESTEAL_CHAMPS`, `HEAL_CHAMPS`. `EXTRA_BUILDS` adds community fun builds per champion.
 - Lane rules:
   - `LANE_BANS` removes champions from a lane.
   - `LANE_UNLOCKS` re-allows specific champions on a banned lane, but those get **only** their `EXTRA_BUILDS`.

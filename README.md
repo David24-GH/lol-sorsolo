@@ -28,7 +28,8 @@ Tisztán statikus weboldal (HTML + CSS + JavaScript): nincs build lépés, nincs
 
 ### Fun build kerék
 - A kisorsolt champion **fejlécként** megmarad, alatta egy második kerék jelenik meg.
-- 13 build típus: Teljes AP, AP on-hit, AP tank, Lethality, Kritikus csapás, On-hit, Bruiser, Teljes tank, HP-halmozás, Vámpír, Enchanter, Mozgási sebesség, Képesség-gyorsítás.
+- 14 build típus: Teljes AP, AP on-hit, AP tank, Lethality, Kritikus csapás, On-hit, Bruiser, Teljes tank, HP-halmozás, Vámpír, Enchanter, Mozgási sebesség, Képesség-gyorsítás, Gyógyító mágus.
+- A **Gyógyító mágus** a sebzést a csapat gyógyítására váltja (Zwagmo „gyógyító tűz” Brand buildje alapján): Helia visszhangja, Suttogó fejdísz, Liandry gyötrelme, Holdkőmegújító, Fekete fáklya, Kriptavirág, fő rúnának A Pusztítótűz érintése. Csak a folyamatosan, sokszor sebző mágusok kapják (pl. Brand, Zyra, Vel'Koz, Anivia, Nidalee).
 - Minden champion **csak olyan buildet kap, amivel játszható** – a Riot adataiból (sebzéstípus, szerepkör, harctávolság) számolva, kézi javításokkal.
 
 ### Teljes build a lane szerint
@@ -101,7 +102,7 @@ A szabályok mind a `script.js` elején, jól elkülönítve találhatók:
 | Build típusok (tárgyak sorrendje, cipő, fő rúnák, alap értékek, kinek jár) | `BUILDS` |
 | Kézi javítások a champion profilokhoz (pl. ki számít AP-nak / AD-nak) | `AP_EXTRA`, `AP_EXCLUDE`, `AD_EXTRA`, `AD_EXCLUDE`, `CRIT_EXTRA`, `AP_ONHIT_EXTRA`, `INFO_FIX` |
 | Közösségi fun build ötletek: champion → plusz build típusok (a [funleaguebuilds.de](https://funleaguebuilds.de/) buildjei alapján, csak az ötlet) | `EXTRA_BUILDS` |
-| Kik kapják a Mozgási sebesség / Vámpír / Képesség-gyorsítás / Teljes tank / HP-halmozás buildet | `MS_CHAMPS`, `LIFESTEAL_CHAMPS`, `HASTE_CHAMPS`, `TANK_CHAMPS`, `HP_CHAMPS` |
+| Kik kapják a Mozgási sebesség / Vámpír / Képesség-gyorsítás / Teljes tank / HP-halmozás / Gyógyító mágus buildet | `MS_CHAMPS`, `LIFESTEAL_CHAMPS`, `HASTE_CHAMPS`, `TANK_CHAMPS`, `HP_CHAMPS`, `HEAL_CHAMPS` |
 | Tárgyszám lane-enként | `LANES` |
 | Support tárgy és jungle pet a build szerint | `SUPPORT_ITEM`, `JUNGLE_PET` |
 | Egymást kizáró tárgyak | `GROUP_COMPONENTS`, `MANUAL_GROUPS` |

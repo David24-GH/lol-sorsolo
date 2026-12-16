@@ -122,6 +122,16 @@
     'Zilean', 'Janna', 'Soraka', 'Yuumi', 'Lulu', 'Ivern', 'Xerath', 'Viktor', 'Hwei', 'Malzahar',
   ]);
 
+  // A Gyógyító mágus build csak nekik jár: folyamatosan, sokszor (égetéssel, mérgezéssel,
+  // területre) sebeznek, így a Helia visszhangja gyorsan töltődik, és a Dalok diadémja
+  // (a feltöltött Suttogó fejdísz) gyógyítása a csapatra váltja. Néhányuknak saját pajzsa,
+  // gyógyítása is van (Lux, Morgana, Karma, Seraphine, Nidalee), ami még többször süti el.
+  const HEAL_CHAMPS = new Set([
+    'Brand', 'Zyra', 'Velkoz', 'Anivia', 'Nidalee', 'Karthus', 'Cassiopeia', 'Malzahar', 'Swain',
+    'Lillia', 'Seraphine', 'Lux', 'Morgana', 'Karma', 'Xerath', 'Ziggs', 'Heimerdinger', 'Hwei',
+    'Teemo',
+  ]);
+
   // A Teljes tank build csak nekik jár: náluk a csak-tank tárgyakkal is van értelme
   // (erős CC / engage, vagy a képességeik a páncélból, életerőből sebeznek).
   const TANK_CHAMPS = new Set([
@@ -227,7 +237,7 @@
   };
   // AP buildnél (Teljes AP, AP on-hit, AP tank) annál, akinél másik képesség sebez varázserőből.
   const AP_SKILL_ORDER = { Twitch: 'EQW', JarvanIV: 'EQW', XinZhao: 'EQW', Irelia: 'EQW' };
-  const AP_BUILDS = new Set(['ap', 'aponhit', 'aptank']);
+  const AP_BUILDS = new Set(['ap', 'aponhit', 'aptank', 'heal']);
 
   function skillOrderFor(champId, build) {
     if (AP_BUILDS.has(build.id) && AP_SKILL_ORDER[champId]) return AP_SKILL_ORDER[champId];
@@ -371,6 +381,21 @@
       shards: { ad: [5007, 5008, 5001], ap: [5007, 5008, 5001], tank: [5007, 5001, 5013] },
       ok: p => HASTE_CHAMPS.has(p.id),
     },
+    {
+      id: 'heal', name: 'Gyógyító mágus', color: '#5e8f2a',
+      desc: 'A sebzésed gyógyítja a csapatot: égesd az ellenfelet, a társaid meg tele életen maradnak.',
+      // Zwagmo „gyógyító tűz” Brand buildje: a Helia visszhangja a sebzésből töltődik, a
+      // Suttogó fejdíszből feltöltődő Dalok diadémja gyógyítása váltja ki, a Holdkőmegújító
+      // továbbadja. Rúna: A Pusztítótűz érintése (vagy Aery).
+      // Vásárlási sorrend a videó szerint; a Liandry (a sebzés) és a Holdkőmegújító (a
+      // továbbadott gyógyítás) is mindig benne van, így a supportnak pont a négy fő tárgy jut.
+      pool: [6620, 2526, 6653, 6617, 2503, 3137, 3116, 4645],
+      must: [6653, 6617],
+      boots: [3158, 3020],
+      keystones: ['DeathfireTouch', 'SummonAery'],
+      shards: [5007, 5008, 5001],
+      ok: p => HEAL_CHAMPS.has(p.id),
+    },
   ];
   // Más nyelven a buildek neve és leírása az i18n.js-ből jön.
   const BUILD_TEXT = (window.LOL_BUILD_TEXT || {})[LANG];
@@ -386,7 +411,7 @@
   // A pótlás a build típusához illik, nem a champion profiljához (pl. az AD Teemo
   // on-hit buildjébe ne kerüljön varázserős tárgy). A többi build a profil szerint pótol.
   const FALLBACK_BY_BUILD = {
-    ap: 'ap', aponhit: 'ap',
+    ap: 'ap', aponhit: 'ap', heal: 'ap',
     lethality: 'ad', crit: 'ad', onhit: 'ad', bruiser: 'ad', lifesteal: 'ad',
     tank: 'tank', heartsteel: 'tank',
   };
@@ -413,7 +438,7 @@
   // A support tárgy végső fejlesztése és a jungle pet a build típusa szerint.
   const SUPPORT_ITEM = {
     tank: 3869, heartsteel: 3869, aptank: 3869,
-    enchanter: [3870, 3876], ms: 3876,
+    enchanter: [3870, 3876], ms: 3876, heal: 3870,
     ap: 3871, aponhit: 3871,
     lethality: 3877, crit: 3877, onhit: 3877, lifesteal: 3877, bruiser: 3877,
   };
