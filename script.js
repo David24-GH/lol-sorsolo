@@ -1908,7 +1908,8 @@
   // A régió nélküli keretek logói: a régiós címerek stílusában generált saját képek
   // (a keret anyagaival és színeivel), a keret sorszáma → fájl.
   const FRAME_LOGOS = {
-    6: 'atitatott-logo.png', 10: 'hoditok-logo.png', 15: 'runa-logo.png', 18: 'kerekerdo-logo.png',
+    3: 'hextech-logo.png', 4: 'tuz-logo.png', 5: 'fenyiv-logo.png', 6: 'atitatott-logo.png',
+    10: 'hoditok-logo.png', 15: 'runa-logo.png', 17: 'egi-logo.png', 18: 'kerekerdo-logo.png',
   };
   const frameLogo = id => {
     const icon = FRAME_LOGOS[id] || REGION_LOGOS[regionOf(id)];
