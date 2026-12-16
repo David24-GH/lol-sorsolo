@@ -1909,7 +1909,8 @@
   // (a keret anyagaival és színeivel), a keret sorszáma → fájl.
   const FRAME_LOGOS = {
     3: 'hextech-logo.png', 4: 'tuz-logo.png', 5: 'fenyiv-logo.png', 6: 'atitatott-logo.png',
-    10: 'hoditok-logo.png', 15: 'runa-logo.png', 17: 'egi-logo.png', 18: 'kerekerdo-logo.png',
+    10: 'hoditok-logo.png', 12: 'csatagep-logo.png', 15: 'runa-logo.png', 17: 'egi-logo.png',
+    18: 'kerekerdo-logo.png', 20: 'verhold-logo.png', 21: 'orokkevalo-logo.png',
   };
   const frameLogo = id => {
     const icon = FRAME_LOGOS[id] || REGION_LOGOS[regionOf(id)];
