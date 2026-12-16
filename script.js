@@ -1896,12 +1896,27 @@
 
   const frameName = f => (f ? t('frame.name', f.level) : t('frame.none'));
 
+  // A régiós keretek gombján a régió játékbeli címere látszik a téma ikonja helyett:
+  // a kliens régió-idézői ikonjai (CommunityDragon profile-icons, a régió neve → ikon id).
+  const REGION_LOGOS = {
+    piltover: 1448, zaun: 1449, 'shadow-isles': 3554, shurima: 3555, 'mount-targon': 3551,
+    freljord: 3556, ionia: 3382, bilgewater: 903, noxus: 3368, void: 3369,
+  };
+  const regionLogo = id => {
+    const icon = REGION_LOGOS[regionOf(id)];
+    return icon ? `${CDRAGON}rcp-be-lol-game-data/global/default/v1/profile-icons/${icon}.jpg` : null;
+  };
+
   function updateFrameBtn() {
     const f = currentFrame();
     const img = $('frameBtnImg');
     img.hidden = !f;
     if (f) img.src = f.src;
     $('frameBtnNone').hidden = !!f;
+    const logo = f && regionLogo(f.id);
+    frameBtn.classList.toggle('has-logo', !!logo);
+    if (logo) frameBtn.style.setProperty('--frame-logo', `url("${logo}")`);
+    else frameBtn.style.removeProperty('--frame-logo');
     frameBtn.title = `${t('frame.title')}: ${frameName(f)}`;
     frameBtn.setAttribute('aria-label', frameBtn.title);
     $('frameList').querySelectorAll('.frame-opt').forEach(b => {

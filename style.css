@@ -7315,6 +7315,26 @@ html[data-frame="21"] .wheel-wrap .pointer {
   html[data-decor] .frame-btn::before { margin-left: 0; }
 }
 
+/* „Keret” gomb régiós keretnél: a régió játékbeli címere (kerek idézői ikon) a téma
+   ikonja helyett. A képet a script.js adja (--frame-logo, REGION_LOGOS); a :root miatt
+   erősebb a témák saját ::before ikonjánál. */
+:root .frame-btn.has-logo::before {
+  content: '';
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--frame-logo) center / cover no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  box-shadow: 0 0 0 1.5px var(--gold), 0 0 6px rgba(var(--gold-rgb), 0.45);
+  filter: none;
+}
+
+@media (max-width: 860px) {
+  :root .frame-btn.has-logo::before { margin-left: 0; }
+}
+
 /* Hextech (3) képkeretek keskeny képernyőn: kisebb méret, hogy több hely jusson a szövegnek. */
 @media (max-width: 700px) {
   html[data-frame="3"] .title-plate { padding: 48px 60px 32px; border-image-width: 60px 104.8px 60px 106px; }
