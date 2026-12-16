@@ -2684,10 +2684,9 @@ html[data-frame="2"] .wheel-wrap canvas {
 
 /* ==========================================================================
    Piltover téma (a Piltover keret kiválasztásakor): a Haladás Városa éjjel
-   (piltover-bg.jpg, képgenerátorral készült), art deco címtábla arany
-   szárnyakkal és hextech kristállyal, levágott sarkú címkék, sarokdíszes
-   gombok és panelek, kék hextech izzás. A színek a themes.js 1-es témájából
-   jönnek (--gold = pezsgőarany, --blue = hextech kék).
+   (piltover-bg.jpg, képgenerátorral készült), ónszürke acélkeretek tompa
+   rézfogaskerekekkel és halványkék kristályokkal, kék hextech izzás. A színek
+   a themes.js 1-es témájából jönnek (--gold = acélos pezsgőszín, --blue = hextech kék).
    ========================================================================== */
 html[data-frame="1"] body::before {
   content: '';
@@ -2702,22 +2701,24 @@ html[data-frame="1"] body::before {
 }
 
 /* A képkeretek (piltover-ui-*.png) GPT image-dzsel készültek, 9 szeletes border-image-ként.
+   Színük a kerék keretéhez (szálcsiszolt ónszürke acél, tompa pezsgőszínű réz, halványkék
+   kristály) és az éjkék háttérhez igazodik; a korábbi élénksárga arany túlságosan elütött.
    A keretek középső szakaszai egyenletes, sima csíkok, így nyújtáskor semmi nem torzul;
-   a középső díszeket (kristály, fogaskerék, csúcsdíszek) külön kivágott képként egy
-   ::before / ::after réteg teszi rá, mindig eredeti arányban. */
+   a középső díszeket (kristály, legyező, szegecselt lap) külön kivágott képként egy
+   ::before réteg teszi rá, mindig eredeti arányban. */
 
-/* Címtábla: fogaskerekes sárgaréz tábla, fent kék hextech kristállyal, lent fogaskerékkel. */
+/* Címtábla: acéltábla, a négy sarkán rézfogaskerékkel, fent-lent kék kristállyal. */
 html[data-frame="1"] .title-plate {
   position: relative;
   isolation: isolate;
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  padding: 52px 46px 44px;
+  padding: 54px 70px 50px;
   border-style: solid;
   border-width: 0;
-  border-image: url("piltover-ui-title.png") 140 215 107 fill / 70px 107.5px 53.5px stretch;
-  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.3)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  border-image: url("piltover-ui-title.png") 132 125 130 fill / 79.2px 75px 78px stretch;
+  filter: drop-shadow(0 0 14px rgba(var(--blue-rgb), 0.2)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
 html[data-frame="1"] .title-plate::before {
@@ -2726,8 +2727,8 @@ html[data-frame="1"] .title-plate::before {
   inset: 0;
   z-index: -1;
   background:
-    url("piltover-ui-title-top.png") center top / 75px auto no-repeat,
-    url("piltover-ui-title-bot.png") center bottom / 115px auto no-repeat;
+    url("piltover-ui-title-top.png") center top / 132px auto no-repeat,
+    url("piltover-ui-title-bot.png") center bottom / 132px auto no-repeat;
   pointer-events: none;
 }
 
@@ -2738,59 +2739,38 @@ html[data-frame="1"] .site-header h1 {
 
 html[data-frame="1"] .subtitle { margin-top: 4px; }
 
-/* Szakaszcímek: ezüst-arany lekerekített tábla kék belső vonallal, fent-lent arany csúccsal. */
+/* Szakaszcímek: vékony acélrúd, a két végén hatszögletű rézanyával. A kép teljes magassága egyetlen
+   (felső) szelet, így a címke magasságához igazodik, és nincs illesztés a felső és alsó fele között. */
 html[data-frame="1"] .step-label {
   position: relative;
   isolation: isolate;
   width: fit-content;
   max-width: 100%;
   margin: 0 auto 10px;
-  padding: 8px 46px 9px;
+  padding: 8px 50px 9px;
   border-style: solid;
   border-width: 0;
-  border-image: url("piltover-ui-label.png") 45 100 fill / 18px 40px stretch;
+  border-image: url("piltover-ui-label.png") 59 70 0 fill / 100% 43.4px 0 stretch;
   font-weight: 700;
   text-shadow: 0 1px 2px #000;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
 
-html[data-frame="1"] .step-label::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    url("piltover-ui-label-top.png") center top / 24px auto no-repeat,
-    url("piltover-ui-label-bot.png") center bottom / 24px auto no-repeat;
-  pointer-events: none;
-}
-
-/* Lane gombok: arany keret, fent kék kristály, oldalt kék hextech csík; a kiválasztottnak
-   csak a belseje izzik kéken, pontosan a belső peremet követve (piltover-ui-lane-glow.png). */
+/* Lane gombok: letört sarkú acéllap, fent kis kék kristállyal (egyben méretezve); a
+   kiválasztottnak csak a belseje izzik kéken, a belső peremet követve (piltover-ui-lane-glow.png). */
 html[data-frame="1"] .lane-btn {
   position: relative;
   isolation: isolate;
   padding: 14px 4px 13px;
   border: 0 solid transparent;
   border-radius: 0;
-  border-image: url("piltover-ui-lane.png") 55 50 65 fill / 18px 16.4px 21.3px stretch;
+  border-image: url("piltover-ui-lane.png") 50% fill / 50% stretch;
   background: none;
   box-shadow: none;
   color: var(--text);
   text-shadow: 0 1px 2px #000;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
   transition: filter 0.15s, color 0.15s, transform 0.15s;
-}
-
-html[data-frame="1"] .lane-btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    url("piltover-ui-lane-top.png") center top / 35px auto no-repeat,
-    url("piltover-ui-lane-bot.png") center bottom / 35px auto no-repeat;
-  pointer-events: none;
 }
 
 html[data-frame="1"] .lane-btn:hover:not(:disabled) {
@@ -2805,7 +2785,7 @@ html[data-frame="1"] .lane-buttons .lane-btn[aria-pressed="true"]::before {
   inset: 0;
   z-index: -1;
   border: 0 solid transparent;
-  border-image: url("piltover-ui-lane-glow.png") 55 50 65 fill / 18px 16.4px 21.3px stretch;
+  border-image: url("piltover-ui-lane-glow.png") 50% fill / 50% stretch;
   pointer-events: none;
 }
 
@@ -2873,8 +2853,8 @@ html[data-frame="1"] .frame-btn::before {
   filter: drop-shadow(0 0 5px rgba(var(--blue-rgb), 0.7));
 }
 
-/* Panelek (build kártya, előzmények): arany keret kék hextech kristályokkal a sarkokban és
-   fent-lent középen, a peremen kék energiavonallal (piltover-ui-panel.png). Hosszú panelen
+/* Panelek (build kártya, előzmények): karcsú, lépcsős sarkú art deco acélkeret, fent-lent
+   középen kis rézlegyezővel és kék kristállyal (piltover-ui-panel.png). Hosszú panelen
    csak a sima oldalcsík nyúlik. */
 html[data-frame="1"] .result,
 html[data-frame="1"] .history {
@@ -2883,12 +2863,10 @@ html[data-frame="1"] .history {
   overflow: visible;
   border: 0 solid transparent;
   border-radius: 0;
-  /* A felső szelet csak a sarokdíszig tart (170): ha nagyobb, alacsony panelen (pl. üres build
-     kártya) a böngésző az egész keretet kicsinyíti, és a középső díszek elcsúsznak a vonalról. */
-  border-image: url("piltover-ui-panel.png") 170 170 169 fill / 85px 85px 84.5px stretch;
+  border-image: url("piltover-ui-panel.png") 118 80 97 fill / 59px 40px 48.5px stretch;
   background: none;
   box-shadow: none;
-  filter: drop-shadow(0 0 18px rgba(var(--blue-rgb), 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 0 16px rgba(var(--blue-rgb), 0.12)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
 }
 
 html[data-frame="1"] .result::before,
@@ -2898,55 +2876,50 @@ html[data-frame="1"] .history::before {
   inset: 0;
   z-index: -1;
   background:
-    url("piltover-ui-panel-top.png") center top / 95px auto no-repeat,
-    url("piltover-ui-panel-bot.png") center bottom / 95px auto no-repeat;
+    url("piltover-ui-panel-top.png") center top / 92px auto no-repeat,
+    url("piltover-ui-panel-bot.png") center bottom / 65px auto no-repeat;
   pointer-events: none;
 }
 
-/* A keret felső + alsó szelete együtt ~170 px: ennél alacsonyabb panelnél a böngésző az egész keretet
-   összenyomná, a középső díszek pedig elcsúsznának (pl. üres előzményeknél). */
-html[data-frame="1"] :is(.result, .history) { min-height: 170px; }
-html[data-frame="1"] .history { padding: 36px 30px 40px; }
-html[data-frame="1"] .result { padding: 34px 26px 38px; }
+/* A keret felső + alsó szelete együtt ~108 px: ennél alacsonyabb panelnél a böngésző az egész
+   keretet összenyomná, a középső díszek pedig elcsúsznának a vonalról. */
+html[data-frame="1"] :is(.result, .history) { min-height: 112px; }
+html[data-frame="1"] .history { padding: 44px 26px 40px; }
+html[data-frame="1"] .result { padding: 42px 22px 38px; }
 html[data-frame="1"] .result-placeholder { padding: 34px 20px; }
 html[data-frame="1"] .build-card { border-top: 0; }
 
-/* Champion banner: fogaskerekes sárgaréz keret, fent kék kristállyal; belül átlátszó, így
-   a splash kép látszik (piltover-ui-banner.png). A keret a banner magasságával arányosan
-   nő (a felső-alsó kilógás a banner magasságának százaléka, a border-image szélessége
-   szándékosan túl nagy, ezért a böngésző egyenletesen kicsinyíti), így a fogaskerekek
-   sosem torzulnak. */
-html[data-frame="1"] .champ-banner { margin: 74px auto 22px; padding: 0 74px; }
+/* Champion banner: vékony acélkeret, a sarkokban rézfogaskerekekkel, fent-lent középen
+   szegecselt acéllappal; belül átlátszó, így a splash kép látszik (piltover-ui-banner.png).
+   A szegecselt lapok egy ::before rétegen ülnek a keret (::after) fölött. */
+html[data-frame="1"] .champ-banner { margin: 44px auto 30px; padding: 0 30px; }
 
 html[data-frame="1"] .banner-content {
   overflow: visible;
-  padding: 22px 46px 22px 50px;
   border: 0;
-  border-radius: 6px;
-  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
+  box-shadow: inset 0 0 30px rgba(var(--blue-rgb), 0.1), 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 html[data-frame="1"] .banner-content::before,
 html[data-frame="1"] .banner-content::after {
   content: '';
   position: absolute;
-  top: -40.5%;
-  bottom: -7.5%;
-  left: -58px;
-  right: -58px;
+  inset: -26.4px -27px -26.4px;
   pointer-events: none;
 }
 
 html[data-frame="1"] .banner-content::after {
   border: 0 solid transparent;
-  border-image: url("piltover-ui-banner.png") 170 100 113 / 510px 300px 339px stretch;
-  filter: drop-shadow(0 0 10px rgba(var(--blue-rgb), 0.25)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  border-image: url("piltover-ui-banner.png") 90 155 82 / 54px 93px 49.2px stretch;
+  filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.15)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
 html[data-frame="1"] .banner-content::before {
   z-index: 1;
-  background: url("piltover-ui-banner-top.png") center top / auto 37.1% no-repeat;
-  filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.4));
+  background:
+    url("piltover-ui-banner-top.png") center top / 165.6px auto no-repeat,
+    url("piltover-ui-banner-bot.png") center bottom / 165.6px auto no-repeat;
 }
 
 /* A „kizárva” felirat kéken kiemelve; a háttér előtti szövegek sötét árnyékot kapnak. */
@@ -2980,13 +2953,13 @@ html[data-frame="1"] .history-entry[aria-current="true"] {
   box-shadow: 0 0 12px rgba(var(--blue-rgb), 0.35);
 }
 
-/* Kerékmutató: óramutató-szerű arany mutató kerek kék hextech kristállyal és cirádákkal
-   (piltover-ui-pointer.png) a háromszög helyett. */
+/* Kerékmutató: hatszögletű rézanya egy hosszú, elvékonyodó acéltüske tetején, mint a kerék
+   keretének anyája (piltover-ui-pointer.png) a háromszög helyett. */
 html[data-frame="1"] .wheel-wrap .pointer {
-  --pw: clamp(24px, 10cqw, 44px);
-  top: calc(var(--pw) * -1.3);
+  --pw: clamp(15px, 5.5cqw, 24px);
+  top: calc(var(--pw) * -2.9);              /* a hegy kb. egy nyílszélességnyire ér a kerékbe */
   width: var(--pw);
-  height: calc(var(--pw) * 2.286);          /* a kép aránya: 105 × 240 */
+  height: calc(var(--pw) * 4.138);          /* a kép aránya: 58 × 240 */
   border: 0;
   background: url("piltover-ui-pointer.png") center / 100% 100% no-repeat;
   filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px rgba(var(--blue-rgb), 0.7))
@@ -2998,27 +2971,24 @@ html[data-frame="1"] .wheel-wrap canvas {
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 90px 30px rgba(var(--blue-rgb), 0.22);
 }
 
-/* Keskeny képernyőn kisebb képkeretek; a banner fogaskerekei nem férnek el, ott csak a
-   felső-alsó arany sáv és a kristály marad. */
+/* Keskeny képernyőn kisebb képkeretek (a szeletek és díszek ugyanazzal az aránnyal kisebbek). */
 @media (max-width: 700px) {
-  html[data-frame="1"] .title-plate { padding: 38px 32px 32px; border-image-width: 50.4px 77.4px 38.5px; }
-  html[data-frame="1"] .title-plate::before { background-size: 54px auto, 83px auto; }
-  html[data-frame="1"] .step-label { padding: 7px 38px 8px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 15px 34px; }
-  html[data-frame="1"] .step-label::before { background-size: 20px auto, 20px auto; }
-  html[data-frame="1"] :is(.result, .history) { min-height: 136px; }
-  html[data-frame="1"] .history { padding: 30px 24px 32px; border-image-width: 68px 68px 67.6px; }
-  html[data-frame="1"] .result { padding: 28px 20px 30px; border-image-width: 68px 68px 67.6px; }
+  html[data-frame="1"] .title-plate { padding: 40px 50px 36px; border-image-width: 55.4px 52.5px 54.6px; }
+  html[data-frame="1"] .title-plate::before { background-size: 92.4px auto, 92.4px auto; }
+  html[data-frame="1"] .step-label { padding: 7px 42px 8px; font-size: 0.72rem; letter-spacing: 0.04em; border-image-width: 100% 38.5px 0; }
+  html[data-frame="1"] :is(.result, .history) { min-height: 96px; }
+  html[data-frame="1"] .history { padding: 38px 22px 34px; border-image-width: 49.6px 33.6px 40.7px; }
+  html[data-frame="1"] .result { padding: 36px 18px 32px; border-image-width: 49.6px 33.6px 40.7px; }
   html[data-frame="1"] .result::before,
-  html[data-frame="1"] .history::before { background-size: 76px auto, 76px auto; }
+  html[data-frame="1"] .history::before { background-size: 77.3px auto, 54.6px auto; }
 }
 
 @media (max-width: 600px) {
-  html[data-frame="1"] .champ-banner { margin: 22px auto 14px; padding: 0 16px; }
-  html[data-frame="1"] .banner-content { padding: 16px; }
+  html[data-frame="1"] .champ-banner { margin: 30px auto 24px; padding: 0 18px; }
   html[data-frame="1"] .banner-content::before,
-  html[data-frame="1"] .banner-content::after { top: -21px; bottom: -3px; left: 0; right: 0; }
-  html[data-frame="1"] .banner-content::after { border-image-width: 50px 0 33px; }
-  html[data-frame="1"] .banner-content::before { background-size: auto 31px; }
+  html[data-frame="1"] .banner-content::after { inset: -18.5px -18.9px -18.5px; }
+  html[data-frame="1"] .banner-content::after { border-image-width: 37.8px 65.1px 34.4px; }
+  html[data-frame="1"] .banner-content::before { background-size: 115.9px auto, 115.9px auto; }
 }
 
 /* ==========================================================================
