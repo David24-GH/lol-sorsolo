@@ -1896,7 +1896,8 @@
 
   const frameName = f => (f ? t('frame.name', f.level) : t('frame.none'));
 
-  // A régiós keretek gombján a régió játékbeli címere látszik a téma ikonja helyett:
+  // A „Keret” gombon a keret logója látszik a téma ikonja helyett. Régiós keretnél a régió
+  // játékbeli címere:
   // a kliens régió-idézői ikonjai (CommunityDragon profile-icons, a régió neve → ikon id).
   // A Bilgewater idézői ikonja tűzvörös, nem illett a témához: helyette a játék fehér
   // Bilgewater-címeréből (region_icon_bilgewater) színezett saját kép (bilgewater-logo.png).
@@ -1904,8 +1905,13 @@
     piltover: 1448, zaun: 1449, 'shadow-isles': 3554, shurima: 3555, 'mount-targon': 3551,
     freljord: 3556, ionia: 3382, bilgewater: 'bilgewater-logo.png', noxus: 3368, void: 3369,
   };
-  const regionLogo = id => {
-    const icon = REGION_LOGOS[regionOf(id)];
+  // A régió nélküli keretek logói: a régiós címerek stílusában generált saját képek
+  // (a keret anyagaival és színeivel), a keret sorszáma → fájl.
+  const FRAME_LOGOS = {
+    6: 'atitatott-logo.png', 10: 'hoditok-logo.png', 15: 'runa-logo.png', 18: 'kerekerdo-logo.png',
+  };
+  const frameLogo = id => {
+    const icon = FRAME_LOGOS[id] || REGION_LOGOS[regionOf(id)];
     if (typeof icon === 'string') return icon;
     return icon ? `${CDRAGON}rcp-be-lol-game-data/global/default/v1/profile-icons/${icon}.jpg` : null;
   };
@@ -1916,7 +1922,7 @@
     img.hidden = !f;
     if (f) img.src = f.src;
     $('frameBtnNone').hidden = !!f;
-    const logo = f && regionLogo(f.id);
+    const logo = f && frameLogo(f.id);
     frameBtn.classList.toggle('has-logo', !!logo);
     if (logo) frameBtn.style.setProperty('--frame-logo', `url("${logo}")`);
     else frameBtn.style.removeProperty('--frame-logo');
